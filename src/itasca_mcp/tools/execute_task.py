@@ -50,12 +50,10 @@ def register(mcp: FastMCP) -> None:
           import name; call it through that name directly — rebinding
           via intermediate variables (`_it = itasca`) bypasses it and
           logs a bridge warning.
-        - Pass each FISH definition block (`fish define` /
-          `fish operator` / legacy bare `define`, through its
-          terminating standalone `end`) whole, in ONE itasca.command()
-          string; feeding one line-by-line leaves the engine blocked in
-          interactive FISH mode until completed manually in the GUI
-          console. Per-line loops are fine for ordinary commands.
+        - A FISH definition block (`fish define` / `fish operator` /
+          legacy bare `define`) goes whole, through its `end`, in ONE
+          itasca.command() string; a command that opens a block without
+          closing it is rejected with an error.
         - `program call '<file>'` (.p3dat / .p2dat / .dat / ...) is
           supported: the bridge runs the file inline, one command per
           engine call, so the bridge stays reachable, the task stays
