@@ -56,6 +56,9 @@ https://raw.githubusercontent.com/yusong652/itasca-mcp/main/docs/agentic/itasca-
 
 ### 手动配置
 
+<details>
+<summary>三步：注册 MCP 服务、安装 bridge、启动 bridge</summary>
+
 **1. 向你的智能体注册 MCP 服务。**
 
 大多数智能体一条命令即可添加：
@@ -102,6 +105,8 @@ itasca_mcp_bridge.start()
 ```
 
 如果 pip 连不上 PyPI，可以改为把 [`addon.py`](addon.py) 的内容粘贴到引擎的 IPython 控制台里运行：它会安装 bridge（带镜像源回退）并直接启动。
+
+</details>
 
 ### 验证
 

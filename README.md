@@ -56,6 +56,9 @@ https://raw.githubusercontent.com/yusong652/itasca-mcp/main/docs/agentic/itasca-
 
 ### Manual Setup
 
+<details>
+<summary>Three steps: register the MCP server, install the bridge, start it</summary>
+
 **1. Register the MCP server** with your agent.
 
 Most agents register it with a single command:
@@ -102,6 +105,8 @@ itasca_mcp_bridge.start()
 ```
 
 If pip cannot reach PyPI, paste the contents of [`addon.py`](addon.py) into the engine's IPython console instead: it installs the bridge (with a mirror fallback) and starts it in one go.
+
+</details>
 
 ### Verify
 
