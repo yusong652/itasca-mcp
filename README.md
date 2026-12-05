@@ -23,12 +23,12 @@
 
 ## Why itasca-mcp
 
-- **Agent and engine in separate processes** - the agent launches the MCP server, the bridge runs inside the engine, and the two talk over HTTP, so the engine does not have to be a subprocess of the agent. The engine runs with its full GUI, and the model in it carries over from one agent session to the next, or to a different agent
-- **Human-agent interaction in the GUI** - the agent follows what you do in the engine GUI (the code and commands you run, the plots and data files you open or edit, the dialogs that come up), and the files it runs or changes show up in your Project pane and editor, so you and the agent work on the same model at the same time
-- **Live REPL alongside running tasks** - the agent runs code while a simulation is running, reading model state and intermediate results without stopping the task; the same REPL serves quick trials before a full script
-- **Long simulations as background tasks** - the agent submits a script, follows its progress, and can interrupt it. An interrupt stops the script and keeps the engine state, so the agent can adjust the model and continue; past tasks stay listed
-- **Searchable and browsable engine docs** - the agent searches the engine's docs by keyword, or walks the command tree level by level, to find what the engine supports before writing code, reducing hallucinated commands; plot item reference docs supplement the official documentation
-- **Multi-engine, multi-version docs** - commands, Python API, FISH intrinsics, and reference docs for PFC, FLAC, 3DEC, MPoint, and MassFlow across engine versions (PFC: 6.0/7.0/9.0, FLAC: 7.0/9.0, 3DEC: 7.0/9.0)
+- **Agent and engine in separate processes** - the MCP server talks over HTTP to a bridge inside the engine, so the engine does not have to be a subprocess of the agent and keeps its full GUI
+- **Human-agent interaction in the GUI** - the agent sees what you do in the engine GUI and you see what it runs and changes, so both work on the same model at the same time
+- **Live REPL alongside running tasks** - the agent reads model state and intermediate results while a simulation runs, without stopping it
+- **Long simulations as background tasks** - the agent submits a script, follows its progress, and can interrupt it; the engine state is kept, so it can adjust and continue
+- **Searchable and browsable engine docs** - the agent looks up what the engine supports before writing code, reducing hallucinated commands
+- **Multi-engine, multi-version docs** - commands, Python API, FISH intrinsics, and reference docs for PFC, FLAC, 3DEC, MPoint, and MassFlow, with earlier versions of PFC (6.0/7.0), FLAC (7.0), and 3DEC (7.0)
 - **Multi-client compatible** - works with Claude Code, Codex CLI, Antigravity CLI, GitHub Copilot CLI, OpenCode, toyoura-nagisa, and other MCP clients
 
 ## Tools (7)
