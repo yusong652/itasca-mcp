@@ -122,7 +122,7 @@ itasca_mcp_bridge.start()
 
 `start()` 会先检查 PyPI 上是否有新版 bridge，有则自动升级再启动。MCP 客户端配置会一直保留。
 
-AI 智能体也可以通过引擎的 `console.exe` 自行启动 bridge。
+无人值守时，AI 智能体也可以在引擎的 console 版本（`*_console.exe`）里自行启动 bridge，不带 GUI。
 
 ## 故障排查
 
