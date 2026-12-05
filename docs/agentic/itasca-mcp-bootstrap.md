@@ -30,7 +30,8 @@ Use the client-specific Step 1 profile:
 - OpenCode: <https://raw.githubusercontent.com/yusong652/itasca-mcp/main/docs/agentic/itasca-mcp-bootstrap-opencode.md>
 - Claude Code: <https://raw.githubusercontent.com/yusong652/itasca-mcp/main/docs/agentic/itasca-mcp-bootstrap-claude.md>
 - Codex: <https://raw.githubusercontent.com/yusong652/itasca-mcp/main/docs/agentic/itasca-mcp-bootstrap-codex.md>
-- Gemini CLI: <https://raw.githubusercontent.com/yusong652/itasca-mcp/main/docs/agentic/itasca-mcp-bootstrap-gemini.md>
+- Antigravity CLI: <https://raw.githubusercontent.com/yusong652/itasca-mcp/main/docs/agentic/itasca-mcp-bootstrap-antigravity.md>
+- Gemini CLI (legacy — no longer tuned for newer Gemini models such as Gemini 4; prefer Antigravity CLI): <https://raw.githubusercontent.com/yusong652/itasca-mcp/main/docs/agentic/itasca-mcp-bootstrap-gemini.md>
 - GitHub Copilot CLI: <https://raw.githubusercontent.com/yusong652/itasca-mcp/main/docs/agentic/itasca-mcp-bootstrap-copilot.md>
 - toyoura-nagisa: <https://raw.githubusercontent.com/yusong652/itasca-mcp/main/docs/agentic/itasca-mcp-bootstrap-toyoura-nagisa.md>
 
@@ -39,6 +40,7 @@ If raw URL fetch is unavailable, use repository-relative paths:
 - `docs/agentic/itasca-mcp-bootstrap-opencode.md`
 - `docs/agentic/itasca-mcp-bootstrap-claude.md`
 - `docs/agentic/itasca-mcp-bootstrap-codex.md`
+- `docs/agentic/itasca-mcp-bootstrap-antigravity.md`
 - `docs/agentic/itasca-mcp-bootstrap-gemini.md`
 - `docs/agentic/itasca-mcp-bootstrap-copilot.md`
 - `docs/agentic/itasca-mcp-bootstrap-toyoura-nagisa.md`
