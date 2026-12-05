@@ -2,7 +2,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-[README](../../README.zh-CN.md) 默认配置之外的用法，一篇一个配方。
+可以照着做的配方，每篇解决一件用 itasca-mcp 做的具体的事：怎么配置、怎么和智能体一起跑模拟、怎么在它之上做开发。首次配置见 [README](../../README.zh-CN.md)。
 
 - [更换 bridge 端口](change-port.zh-CN.md)
 - [同时运行多个引擎](multiple-engines.zh-CN.md)
