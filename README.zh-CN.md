@@ -125,17 +125,6 @@ itasca_mcp_bridge.start()
 
 AI 智能体也可以通过引擎的 `console.exe` 自行启动 bridge。
 
-## 会话中
-
-引擎里有了模型之后，边做边和智能体说：
-
-- *「模拟还在跑，不要中断任务，查一下当前的不平衡力」*
-- *「把任务停下来，把墙的速度调低，从停下的地方接着算」*
-- *「查一下文档里的 `plot` 命令，然后把当前模型的接触力链画出来」*
-- *「我刚才在 console 里输入的命令好像有点问题，帮我看看」*
-
-完整的模拟任务要像给同事交代工作那样写清目标、容差和约束。[论文](https://arxiv.org/abs/2611.33926)中标定会话的开场消息和完整对话记录存档在 [Zenodo](https://doi.org/10.5281/zenodo.23054301)。
-
 ## 故障排查
 
 详见 bootstrap 指南中的[故障排查章节](docs/agentic/itasca-mcp-bootstrap.md#troubleshooting)。
@@ -170,6 +159,8 @@ AI 智能体也可以通过引擎的 `console.exe` 自行启动 bridge。
   url           = {https://arxiv.org/abs/2611.33926}
 }
 ```
+
+论文案例研究的完整智能体会话（含每次工具调用及其结果）存档在 [Zenodo](https://doi.org/10.5281/zenodo.23054301)。
 
 ## 许可证
 

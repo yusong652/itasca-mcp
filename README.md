@@ -125,17 +125,6 @@ itasca_mcp_bridge.start()
 
 An AI agent can also start the bridge itself through the engine's `console.exe`.
 
-## In a Session
-
-With a model in the engine, you talk to the agent as you work:
-
-- *"The simulation is still running, check the current unbalanced force without stopping it"*
-- *"Stop the run, lower the wall velocity, and continue from where it stopped"*
-- *"Look up the `plot` commands in the docs, then plot the contact force chains of the current model"*
-- *"The command I just typed in the console doesn't seem right, take a look"*
-
-A whole simulation is briefed the way you would brief a colleague, with targets, tolerances, and constraints. The opening messages and complete transcripts of the calibration sessions in the [paper](https://arxiv.org/abs/2611.33926) are archived on [Zenodo](https://doi.org/10.5281/zenodo.23054301).
-
 ## Troubleshooting
 
 See [Troubleshooting](docs/agentic/itasca-mcp-bootstrap.md#troubleshooting) in the bootstrap guide.
@@ -171,6 +160,8 @@ If you use itasca-mcp in your research, please cite the paper that describes it:
   url           = {https://arxiv.org/abs/2611.33926}
 }
 ```
+
+The complete agent sessions of the paper's case study, with every tool call and its result, are archived on [Zenodo](https://doi.org/10.5281/zenodo.23054301).
 
 ## License
 
