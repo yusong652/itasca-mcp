@@ -27,8 +27,7 @@
 - **Human-agent interaction in the GUI** - the agent sees what you do in the engine GUI and you see what it runs and changes, so both work on the same model at the same time
 - **Live REPL alongside running tasks** - the agent reads model state and intermediate results while a simulation runs, without stopping it
 - **Long simulations as background tasks** - the agent submits a script, follows its progress, and can interrupt it; the engine state is kept, so it can adjust and continue
-- **Searchable and browsable engine docs** - the agent looks up what the engine supports before writing code, reducing hallucinated commands
-- **Multi-engine, multi-version docs** - commands, Python API, FISH intrinsics, and reference docs for PFC, FLAC, 3DEC, MPoint, and MassFlow, with earlier versions of PFC (6.0/7.0), FLAC (7.0), and 3DEC (7.0)
+- **Searchable and browsable engine docs** - commands, Python API, FISH intrinsics, and reference docs for each engine and version; the agent looks up what the engine supports before writing code, reducing hallucinated commands
 - **Multi-client compatible** - works with Claude Code, Codex CLI, Antigravity CLI, GitHub Copilot CLI, OpenCode, toyoura-nagisa, and other MCP clients
 
 ## Tools (7)
