@@ -126,7 +126,7 @@ For unattended runs, an AI agent can also start the bridge itself in the engine'
 
 ## Cookbook
 
-Recipes for setups beyond the default: [change the bridge port](docs/cookbook/change-port.md), [run several engines at once](docs/cookbook/multiple-engines.md). The full list is in the [cookbook](docs/cookbook/README.md).
+The [cookbook](docs/cookbook/README.md) collects step-by-step recipes for setups beyond the default one above. It is for advanced users, including those building skills and workflows on top of itasca-mcp.
 
 ## Troubleshooting
 

@@ -126,7 +126,7 @@ itasca_mcp_bridge.start()
 
 ## Cookbook
 
-默认配置之外的用法：[更换 bridge 端口](docs/cookbook/change-port.zh-CN.md)、[同时运行多个引擎](docs/cookbook/multiple-engines.zh-CN.md)。完整列表见 [cookbook](docs/cookbook/README.zh-CN.md)。
+[Cookbook](docs/cookbook/README.zh-CN.md) 收录默认配置之外的用法，每篇是一个可以照着做的配方。面向高级用户，包括在 itasca-mcp 之上开发 skills 和工作流的人。
 
 ## 故障排查
 
