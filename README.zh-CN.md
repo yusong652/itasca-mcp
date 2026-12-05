@@ -124,6 +124,10 @@ itasca_mcp_bridge.start()
 
 无人值守时，AI 智能体也可以在引擎的 console 版本（`*_console.exe`）里自行启动 bridge，不带 GUI。
 
+## Cookbook
+
+默认配置之外的用法：[更换 bridge 端口](docs/cookbook/change-port.zh-CN.md)、[同时运行多个引擎](docs/cookbook/multiple-engines.zh-CN.md)。完整列表见 [cookbook](docs/cookbook/README.zh-CN.md)。
+
 ## 故障排查
 
 详见 bootstrap 指南中的[故障排查章节](docs/agentic/itasca-mcp-bootstrap.md#troubleshooting)。

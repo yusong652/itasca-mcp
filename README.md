@@ -124,6 +124,10 @@ itasca_mcp_bridge.start()
 
 For unattended runs, an AI agent can also start the bridge itself in the engine's console build (`*_console.exe`), without the GUI.
 
+## Cookbook
+
+Recipes for setups beyond the default: [change the bridge port](docs/cookbook/change-port.md), [run several engines at once](docs/cookbook/multiple-engines.md). The full list is in the [cookbook](docs/cookbook/README.md).
+
 ## Troubleshooting
 
 See [Troubleshooting](docs/agentic/itasca-mcp-bootstrap.md#troubleshooting) in the bootstrap guide.
