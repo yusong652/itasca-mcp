@@ -21,21 +21,20 @@
 
 ![itasca-mcp demo](https://raw.githubusercontent.com/yusong652/itasca-mcp/assets/itasca-mcp.gif)
 
+## 为什么用 itasca-mcp
+
+- **智能体与引擎进程分离** — 引擎不必成为智能体的子进程：它保留完整的 GUI，同一个模拟可以跨会话、跨智能体使用
+- **GUI 人机交互** — 智能体看得到你在引擎 GUI 里的操作，你也看得到它运行和修改的内容，双方同时在同一个模型上工作
+- **任务运行时 REPL 依然可用** — 仿真运行中，智能体可以随时查看模型状态和中间结果，无需停止任务
+- **长时仿真作为后台任务** — 智能体提交脚本、跟踪进度，并可随时中断；引擎状态保留，可以调整后接着算
+- **可搜索、可浏览的引擎文档** — 覆盖各引擎、各版本的命令、Python API、FISH 内置函数与参考文档；智能体在写代码前先查清引擎支持什么，减少幻觉命令
+- **多客户端兼容** — 支持 Claude Code、Codex CLI、Antigravity CLI、GitHub Copilot CLI、OpenCode、toyoura-nagisa 等 MCP 客户端
+
 ## 工具（7）
 
 **2 个文档工具** — 按路径浏览、按关键词搜索所选引擎的命令、Python API、FISH 内置函数及参考文档。无需 bridge。
 
 **5 个执行工具** — 交互式 REPL、任务提交、进度监控、中断和历史浏览。需要 bridge。
-
-## 示例提示词
-
-- *「做一组密实试样的双轴压缩试验，绘制应力–应变曲线」*
-- *「用 FLAC3D 建一个边坡模型，求安全系数」*
-- *「用 3DEC 模拟节理岩体中的隧道开挖，查看洞周块体位移」*
-- *「用 MPoint 模拟滑坡运动全过程，输出最终堆积形态」*
-- *「模拟还在跑，不要中断任务，查一下当前的不平衡力」*
-- *「查一下文档里的 `plot` 命令，然后把当前模型的接触力链画出来」*
-- *「我刚才在 console 里输入的命令好像有点问题，帮我看看」*
 
 ## 首次启动配置
 
@@ -55,6 +54,9 @@ https://raw.githubusercontent.com/yusong652/itasca-mcp/main/docs/agentic/itasca-
 ```
 
 ### 手动配置
+
+<details>
+<summary>三步：注册 MCP 服务、安装 bridge、启动 bridge</summary>
 
 **1. 向你的智能体注册 MCP 服务。**
 
@@ -103,6 +105,8 @@ itasca_mcp_bridge.start()
 
 如果 pip 连不上 PyPI，可以改为把 [`addon.py`](addon.py) 的内容粘贴到引擎的 IPython 控制台里运行：它会安装 bridge（带镜像源回退）并直接启动。
 
+</details>
+
 ### 验证
 
 重启你的 AI 智能体，让它调用 `itasca_execute_code` 来验证连接是否正常。
@@ -118,15 +122,7 @@ itasca_mcp_bridge.start()
 
 `start()` 会先检查 PyPI 上是否有新版 bridge，有则自动升级再启动。MCP 客户端配置会一直保留。
 
-## 功能亮点
-
-- **多引擎、多版本语料** — 覆盖 PFC、FLAC、3DEC、MPoint、MassFlow 的命令、Python API 与参考文档，涵盖各引擎的不同版本（PFC：6.0/7.0/9.0，FLAC：7.0/9.0，3DEC：7.0/9.0），通过 `software` 和 `version` 参数选择
-- **智能体可自主浏览的文档** — 智能体沿着引擎命令树自主发现能力与边界，减少幻觉命令；并在官方文档基础上补充了 plot items 参考文档
-- **任务运行时 REPL 依然可用** — 仿真运行中也能执行代码，随时查看模型状态和中间结果，无需停止任务；也适合在写完整脚本前快速迭代
-- **任务全生命周期管理** — 提交长时仿真、监控进度、中止运行中的任务、浏览历史任务
-- **GUI 人机交互** — 智能体跟得上你在引擎 GUI 里的操作（你运行的代码与命令、打开或编辑的 plot 与 dat 脚本文件），它运行或修改的文件也会出现在你的 Project 面板和编辑器里，你和智能体可以同时在同一个模型上工作
-- **智能体自主启动 bridge** — AI 智能体可以通过引擎的 `console.exe` 自行启动 bridge
-- **多客户端兼容** — 支持 Claude Code、Codex CLI、Antigravity CLI、GitHub Copilot CLI、OpenCode、toyoura-nagisa 等 MCP 客户端
+AI 智能体也可以通过引擎的 `console.exe` 自行启动 bridge。
 
 ## 故障排查
 

@@ -21,21 +21,20 @@
 
 ![itasca-mcp demo](https://raw.githubusercontent.com/yusong652/itasca-mcp/assets/itasca-mcp.gif)
 
+## Why itasca-mcp
+
+- **Agent and engine in separate processes** - the engine does not have to be a subprocess of the agent: it keeps its full GUI, and the same simulation stays reachable across sessions and across agents
+- **Human-agent interaction in the GUI** - the agent sees what you do in the engine GUI and you see what it runs and changes, so both work on the same model at the same time
+- **Live REPL alongside running tasks** - the agent reads model state and intermediate results while a simulation runs, without stopping it
+- **Long simulations as background tasks** - the agent submits a script, follows its progress, and can interrupt it; the engine state is kept, so it can adjust and continue
+- **Searchable and browsable engine docs** - commands, Python API, FISH intrinsics, and reference docs for each engine and version; the agent looks up what the engine supports before writing code, reducing hallucinated commands
+- **Multi-client compatible** - works with Claude Code, Codex CLI, Antigravity CLI, GitHub Copilot CLI, OpenCode, toyoura-nagisa, and other MCP clients
+
 ## Tools (7)
 
 **2 documentation tools** — browse by path and search by keywords across the selected engine's commands, Python API, FISH intrinsics, and reference docs. No bridge required.
 
 **5 execution tools** — interactive REPL, task submission, progress monitoring, interruption, and history. Requires bridge.
-
-## Example Prompts
-
-- *"Run a biaxial compression test on a dense specimen and plot the stress–strain curve"*
-- *"Build a slope model in FLAC3D and find the factor of safety"*
-- *"Model a tunnel excavation in jointed rock with 3DEC and check block displacements around the opening"*
-- *"Simulate a landslide runout with MPoint and report the final deposit profile"*
-- *"The simulation is still running, check the current unbalanced force without stopping it"*
-- *"Look up the `plot` commands in the docs, then plot the contact force chains of the current model"*
-- *"The command I just typed in the console doesn't seem right, take a look"*
 
 ## First-time Setup
 
@@ -55,6 +54,9 @@ https://raw.githubusercontent.com/yusong652/itasca-mcp/main/docs/agentic/itasca-
 ```
 
 ### Manual Setup
+
+<details>
+<summary>Three steps: register the MCP server, install the bridge, start it</summary>
 
 **1. Register the MCP server** with your agent.
 
@@ -103,6 +105,8 @@ itasca_mcp_bridge.start()
 
 If pip cannot reach PyPI, paste the contents of [`addon.py`](addon.py) into the engine's IPython console instead: it installs the bridge (with a mirror fallback) and starts it in one go.
 
+</details>
+
 ### Verify
 
 Restart your AI agent and ask it to call `itasca_execute_code` to verify the connection.
@@ -118,15 +122,7 @@ itasca_mcp_bridge.start()
 
 `start()` checks PyPI for a newer bridge release and self-upgrades before starting. The MCP client config persists.
 
-## Features
-
-- **Multi-engine, multi-version corpus** - command, Python API, and reference docs for PFC, FLAC, 3DEC, MPoint, and MassFlow across engine versions (PFC: 6.0/7.0/9.0, FLAC: 7.0/9.0, 3DEC: 7.0/9.0), selected via the `software` and `version` parameters
-- **Documentation agents can navigate** - agents browse the engine command tree to discover capabilities and boundaries, reducing hallucinated commands, with plot item reference docs supplementing the official documentation
-- **Live REPL alongside running tasks** - execute code while a simulation is running: check model state and intermediate results without stopping the task; also useful for quick iteration before writing a full script
-- **Task lifecycle management** - submit long-running simulations, monitor progress, interrupt running tasks, and browse task history
-- **Human-agent interaction in the GUI** - the agent follows what you do in the engine GUI (the code and commands you run, the plots and data files you open or edit, the dialogs that come up), and the files it runs or changes show up in your Project pane and editor, so you and the agent work on the same model at the same time
-- **Agent-started bridge** - an AI agent can start the bridge itself through the engine's `console.exe`
-- **Multi-client compatible** - works with Claude Code, Codex CLI, Antigravity CLI, GitHub Copilot CLI, OpenCode, toyoura-nagisa, and other MCP clients
+An AI agent can also start the bridge itself through the engine's `console.exe`.
 
 ## Troubleshooting
 
