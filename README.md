@@ -23,12 +23,12 @@
 
 ## Why itasca-mcp
 
-- **The engine runs in its own process** - the MCP server sits on the agent's side and reaches a bridge inside the engine over HTTP, so the engine does not have to be a subprocess of the agent. You start the engine yourself, in its GUI; the model stays in it when the agent session ends, and another agent can pick it up
+- **Agent and engine in separate processes** - the agent launches the MCP server, the bridge runs inside the engine, and the two talk over HTTP, so the engine does not have to be a subprocess of the agent. The engine runs with its full GUI, and the model in it carries over from one agent session to the next, or to a different agent
 - **Human-agent interaction in the GUI** - the agent follows what you do in the engine GUI (the code and commands you run, the plots and data files you open or edit, the dialogs that come up), and the files it runs or changes show up in your Project pane and editor, so you and the agent work on the same model at the same time
-- **Live REPL alongside running tasks** - execute code while a simulation is running: check model state and intermediate results without stopping the task; also useful for quick iteration before writing a full script
-- **Task lifecycle management** - submit long-running simulations, monitor progress, interrupt running tasks, and browse task history
+- **Live REPL alongside running tasks** - the agent runs code while a simulation is running, reading model state and intermediate results without stopping the task; the same REPL serves quick trials before a full script
+- **Long simulations as background tasks** - the agent submits a script, follows its progress, and can interrupt it. An interrupt stops the script and keeps the engine state, so the agent can adjust the model and continue; past tasks stay listed
 - **Searchable and browsable engine docs** - the agent searches the engine's docs by keyword, or walks the command tree level by level, to find what the engine supports before writing code, reducing hallucinated commands; plot item reference docs supplement the official documentation
-- **Multi-engine, multi-version corpus** - command, Python API, and reference docs for PFC, FLAC, 3DEC, MPoint, and MassFlow across engine versions (PFC: 6.0/7.0/9.0, FLAC: 7.0/9.0, 3DEC: 7.0/9.0), selected via the `software` and `version` parameters
+- **Multi-engine, multi-version docs** - commands, Python API, FISH intrinsics, and reference docs for PFC, FLAC, 3DEC, MPoint, and MassFlow across engine versions (PFC: 6.0/7.0/9.0, FLAC: 7.0/9.0, 3DEC: 7.0/9.0)
 - **Multi-client compatible** - works with Claude Code, Codex CLI, Antigravity CLI, GitHub Copilot CLI, OpenCode, toyoura-nagisa, and other MCP clients
 
 ## Tools (7)
