@@ -23,7 +23,7 @@
 
 ## Why itasca-mcp
 
-- **Agent and engine in separate processes** - the MCP server talks over HTTP to a bridge inside the engine, so the engine does not have to be a subprocess of the agent and keeps its full GUI
+- **Agent and engine in separate processes** - the engine does not have to be a subprocess of the agent: it keeps its full GUI, and the same simulation stays reachable across sessions, across agents, and by multiple agents or subagents
 - **Human-agent interaction in the GUI** - the agent sees what you do in the engine GUI and you see what it runs and changes, so both work on the same model at the same time
 - **Live REPL alongside running tasks** - the agent reads model state and intermediate results while a simulation runs, without stopping it
 - **Long simulations as background tasks** - the agent submits a script, follows its progress, and can interrupt it; the engine state is kept, so it can adjust and continue
