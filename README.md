@@ -161,8 +161,6 @@ If you use itasca-mcp in your research, please cite the paper that describes it:
 }
 ```
 
-The complete agent sessions of the paper's case study, with every tool call and its result, are archived on [Zenodo](https://doi.org/10.5281/zenodo.23054301).
-
 ## License
 
 MIT - see [LICENSE](LICENSE).

@@ -160,8 +160,6 @@ AI 智能体也可以通过引擎的 `console.exe` 自行启动 bridge。
 }
 ```
 
-论文案例研究的完整智能体会话（含每次工具调用及其结果）存档在 [Zenodo](https://doi.org/10.5281/zenodo.23054301)。
-
 ## 许可证
 
 MIT，详见 [LICENSE](LICENSE)。
