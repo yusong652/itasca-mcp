@@ -1,6 +1,8 @@
 # itasca-mcp Bootstrap (Gemini CLI)
 
-Use this profile when the client is Gemini CLI.
+> **Note:** Google has transitioned its terminal agent experience from Gemini CLI to **Antigravity CLI (`agy`)**. Going forward, Gemini CLI is no longer tuned for newer Gemini models (such as Gemini 4), so migrating to Antigravity CLI is recommended — see [`itasca-mcp-bootstrap-antigravity.md`](itasca-mcp-bootstrap-antigravity.md).
+
+Use this profile only if you are still running Gemini CLI (for example, via enterprise Gemini Code Assist or an API key).
 
 ## Step 1 (Gemini CLI) - Configure MCP
 

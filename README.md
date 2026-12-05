@@ -43,7 +43,7 @@
 
 - **An ITASCA engine installed** — PFC, FLAC, 3DEC, MPoint, or MassFlow. The Subscription release (9.0+) is recommended; PFC 6.0 / 7.0, FLAC 7.0, and 3DEC 7.0 are also supported.
 - **[uv](https://docs.astral.sh/uv/getting-started/installation/)** installed (for `uvx`)
-- **An AI agent** — Claude Code, Codex CLI, Gemini CLI, or any MCP-capable client
+- **An AI agent** — Claude Code, Codex CLI, Antigravity CLI, or any MCP-capable client
 
 ### Agentic Setup (Recommended)
 
@@ -67,8 +67,8 @@ claude mcp add itasca-mcp -- uvx itasca-mcp
 # Codex / Codex-cli
 codex mcp add itasca-mcp -- uvx itasca-mcp
 
-# Gemini CLI
-gemini mcp add itasca-mcp uvx itasca-mcp
+# Antigravity CLI
+agy mcp add itasca-mcp uvx itasca-mcp
 ```
 
 Or fill in the MCP config file manually:
@@ -126,7 +126,7 @@ itasca_mcp_bridge.start()
 - **Task lifecycle management** - submit long-running simulations, monitor progress, interrupt running tasks, and browse task history
 - **Human-agent interaction in the GUI** - the agent follows what you do in the engine GUI (the code and commands you run, the plots and data files you open or edit, the dialogs that come up), and the files it runs or changes show up in your Project pane and editor, so you and the agent work on the same model at the same time
 - **Agent-started bridge** - an AI agent can start the bridge itself through the engine's `console.exe`
-- **Multi-client compatible** - works with Claude Code, Codex CLI, Gemini CLI, GitHub Copilot CLI, OpenCode, toyoura-nagisa, and other MCP clients
+- **Multi-client compatible** - works with Claude Code, Codex CLI, Antigravity CLI, GitHub Copilot CLI, OpenCode, toyoura-nagisa, and other MCP clients
 
 ## Troubleshooting
 

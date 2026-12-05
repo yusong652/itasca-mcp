@@ -43,7 +43,7 @@
 
 - 已安装一个 **ITASCA 引擎** —— PFC、FLAC、3DEC、MPoint 或 MassFlow。推荐 Subscription 版本（9.0 及以上）；也支持 PFC 6.0 / 7.0、FLAC 7.0 与 3DEC 7.0。
 - 已安装 **[uv](https://docs.astral.sh/uv/getting-started/installation/)**（用于 `uvx`）
-- 一个 **AI 智能体** —— Claude Code、Codex CLI、Gemini CLI 或其他任意 MCP 客户端
+- 一个 **AI 智能体** —— Claude Code、Codex CLI、Antigravity CLI 或其他任意 MCP 客户端
 
 ### 智能体自动配置（推荐）
 
@@ -67,8 +67,8 @@ claude mcp add itasca-mcp -- uvx itasca-mcp
 # Codex / Codex-cli
 codex mcp add itasca-mcp -- uvx itasca-mcp
 
-# Gemini CLI
-gemini mcp add itasca-mcp uvx itasca-mcp
+# Antigravity CLI
+agy mcp add itasca-mcp uvx itasca-mcp
 ```
 
 或者手动填写MCP配置文件：
@@ -126,7 +126,7 @@ itasca_mcp_bridge.start()
 - **任务全生命周期管理** — 提交长时仿真、监控进度、中止运行中的任务、浏览历史任务
 - **GUI 人机交互** — 智能体跟得上你在引擎 GUI 里的操作（你运行的代码与命令、打开或编辑的 plot 与 dat 脚本文件），它运行或修改的文件也会出现在你的 Project 面板和编辑器里，你和智能体可以同时在同一个模型上工作
 - **智能体自主启动 bridge** — AI 智能体可以通过引擎的 `console.exe` 自行启动 bridge
-- **多客户端兼容** — 支持 Claude Code、Codex CLI、Gemini CLI、GitHub Copilot CLI、OpenCode、toyoura-nagisa 等 MCP 客户端
+- **多客户端兼容** — 支持 Claude Code、Codex CLI、Antigravity CLI、GitHub Copilot CLI、OpenCode、toyoura-nagisa 等 MCP 客户端
 
 ## 故障排查
 
