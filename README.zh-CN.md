@@ -126,7 +126,7 @@ itasca_mcp_bridge.start()
 
 ## Cookbook
 
-[Cookbook](docs/cookbook/README.zh-CN.md) 收录默认配置之外的用法，每篇是一个可以照着做的配方。面向配置与默认不同的用户，以及在 itasca-mcp 之上开发智能体、skills 和工作流的开发者。
+[Cookbook](docs/cookbook/README.zh-CN.md) 收录可以照着做的配方，每篇解决一件用 itasca-mcp 做的具体的事：怎么配置、怎么和智能体一起跑模拟、怎么在它之上做开发。面向已经跑通 itasca-mcp、想进一步用起来的用户，以及在其上开发智能体、skills 和工作流的开发者。
 
 ## 故障排查
 

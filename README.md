@@ -126,7 +126,7 @@ For unattended runs, an AI agent can also start the bridge itself in the engine'
 
 ## Cookbook
 
-The [cookbook](docs/cookbook/README.md) collects step-by-step recipes for setups beyond the default one above. It is for users whose setup differs from the default, and for developers building agents, skills, and workflows on top of itasca-mcp.
+The [cookbook](docs/cookbook/README.md) collects step-by-step recipes, each for one concrete task with itasca-mcp: configuring it, running simulations with an agent, or building on top of it. It is for users who have itasca-mcp running and want to do more with it, and for developers building agents, skills, and workflows on top of it.
 
 ## Troubleshooting
 

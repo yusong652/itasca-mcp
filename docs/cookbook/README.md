@@ -2,7 +2,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-Recipes for setups beyond the default one in the [README](../../README.md).
+Step-by-step recipes, each for one concrete task with itasca-mcp: configuring it, running simulations with an agent, or building on top of it. First-time setup is in the [README](../../README.md).
 
 - [Change the bridge port](change-port.md)
 - [Run several engines at once](multiple-engines.md)
