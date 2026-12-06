@@ -6,3 +6,4 @@ Step-by-step recipes, each for one concrete task with itasca-mcp: configuring it
 
 - [Change the bridge port](change-port.md)
 - [Run several engines at once](multiple-engines.md)
+- [Let the agent call the bridge over HTTP](bridge-http.md)

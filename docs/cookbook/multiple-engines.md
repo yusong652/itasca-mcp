@@ -71,3 +71,7 @@ print(os.getcwd())
 ```
 
 Each one prints its own project folder.
+
+## Without an entry per engine
+
+An agent that can run shell commands can also reach each bridge over HTTP, with no MCP entry per engine: see [Let the agent call the bridge over HTTP](bridge-http.md).

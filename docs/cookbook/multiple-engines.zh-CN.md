@@ -71,3 +71,7 @@ print(os.getcwd())
 ```
 
 每一项打印出各自的项目文件夹。
+
+## 不为每个引擎单独注册
+
+能运行 shell 命令的智能体也可以直接用 HTTP 访问每个 bridge，不需要逐个引擎注册 MCP 服务：见[让智能体直接用 HTTP 调用 bridge](bridge-http.zh-CN.md)。
