@@ -45,6 +45,42 @@ section exists.
 
 ## [Unreleased]
 
+## [0.11.9] - 2026-12-06
+
+### Fixed
+
+- A command that opens a FISH definition block and does not close it
+  (`fish define foo` on its own, or a block with no `end`) is rejected
+  with an error before the engine sees it. It used to leave the engine at
+  its interactive FISH prompt, with the bridge unresponsive until someone
+  completed the block in the console. A block still goes whole in one
+  `itasca.command()` string; the `itasca_execute_code` and
+  `itasca_execute_task` descriptions now state that rule in one sentence.
+  Fixed in `itasca-mcp-bridge` 0.6.18, which `start()` picks up on its
+  own. Verified live on a PFC3D 9 console and on FLAC3D 7.0, PFC3D 9.8,
+  PFC3D 6.0 and PFC2D 7.0.
+
+### Documentation
+
+- The README opens with "Why itasca-mcp": what the separation of agent
+  and engine gives a user, in six one-line items. The example prompts
+  are gone, and the manual setup steps are folded under their heading.
+- The README's links are absolute, so they work on the PyPI project
+  page, which does not resolve relative links. The Tools section
+  introduces the bridge where it first needs it, and the pointer to
+  Troubleshooting sits next to Verify.
+- A cookbook starts at `docs/cookbook/`, with one recipe per concrete
+  task: changing the bridge port, and running several engines at once.
+- Antigravity CLI replaces Gemini CLI in the README's setup commands and
+  has its own bootstrap profile; the Gemini CLI profile stays as legacy.
+- Daily Startup says what the agent-started bridge is for: unattended
+  runs in the engine's console build.
+- The source-install guide is written for any engine instead of PFC
+  only, and its Subscription examples use the current installer's
+  directory, `Itasca Software Subscription`.
+- `CITATION.cff` points to the paper, so GitHub's "Cite this repository"
+  gives the same reference as the README.
+
 ## [0.11.8] - 2026-11-26
 
 ### Added
