@@ -131,8 +131,8 @@ The [cookbook](https://github.com/yusong652/itasca-mcp/blob/main/docs/cookbook/R
 ## Contributing
 
 PRs and issues are welcome! See [CONTRIBUTING.md](https://github.com/yusong652/itasca-mcp/blob/main/CONTRIBUTING.md) for where changes land and how the
-documentation corpus is structured, and the [Developer Guide](https://github.com/yusong652/itasca-mcp/blob/main/docs/development/source-install.md) for the
-source install.
+documentation corpus is structured, and the [source-install guide](https://github.com/yusong652/itasca-mcp/blob/main/docs/development/source-install.md) for
+running itasca-mcp from a local checkout.
 
 ## Citation
 

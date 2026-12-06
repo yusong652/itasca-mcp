@@ -1,6 +1,6 @@
 # Developer Guide: Install and Run from Source
 
-This guide is for contributors who want to run `itasca-mcp` from a local checkout, test changes before publishing to PyPI, or install the bridge from local source into a PFC embedded Python environment.
+This guide is for contributors who want to run `itasca-mcp` from a local checkout, test changes before publishing to PyPI, or install the bridge from local source into an engine's embedded Python environment.
 
 ## Runtime Split
 
@@ -9,7 +9,7 @@ This repository contains two separate runtimes:
 - `itasca-mcp`
   The MCP server package under [`src/itasca_mcp`](../../src/itasca_mcp), running on standard Python `>=3.10`
 - `itasca-mcp-bridge`
-  The bridge package under [`itasca-mcp-bridge`](../../itasca-mcp-bridge), running inside PFC embedded Python. This directory is a **git submodule**: its own repository ([`yusong652/itasca-mcp-bridge`](https://github.com/yusong652/itasca-mcp-bridge)) with an independent release cycle. `itasca-mcp` only records *which* bridge commit to use, not the bridge's files.
+  The bridge package under [`itasca-mcp-bridge`](../../itasca-mcp-bridge), running inside the engine's embedded Python. This directory is a **git submodule**: its own repository ([`yusong652/itasca-mcp-bridge`](https://github.com/yusong652/itasca-mcp-bridge)) with an independent release cycle. `itasca-mcp` only records *which* bridge commit to use, not the bridge's files.
 
 Treat them as separate installation targets even though they appear in the same working tree.
 
@@ -82,7 +82,7 @@ This is the simplest way to test MCP-side changes without building or publishing
 
 ## 3. Run the Bridge Directly from Source
 
-If you only need bridge-side changes to take effect in PFC, you do not need to install the bridge package at all. In the PFC IPython console:
+If you only need bridge-side changes to take effect in the engine, you do not need to install the bridge package at all. In the engine's IPython console:
 
 ```python
 %run C:/path/to/itasca-mcp/itasca-mcp-bridge/start_bridge.py
@@ -100,43 +100,46 @@ This is the fastest workflow for bridge development.
 
 If you want to test the package installation path itself, install `itasca-mcp-bridge` from local source using the embedded Python interpreter from a terminal.
 
-Pick the correct interpreter for your PFC version:
+Pick the interpreter that matches the engine version:
 
-- PFC `6.0` / `7.0`: `C:/Program Files/Itasca/.../exe64/python36/python.exe`
-- PFC `9.0`: `C:/Program Files/Itasca/.../exe64/python310/python.exe`
+- `6.0` / `7.0`: `C:/Program Files/Itasca/.../exe64/python36/python.exe`
+- Subscription (`9.0`+): `C:/Program Files/Itasca/.../exe64/python310/python.exe`
 
 Example commands:
 
 ```powershell
+# 7.0 (PFC shown)
 & "C:\Program Files\Itasca\PFC700\exe64\python36\python.exe" -m pip install --user -e C:\path\to\itasca-mcp\itasca-mcp-bridge
-& "C:\Program Files\Itasca\ItascaSoftware900\exe64\python310\python.exe" -m pip install --user -e C:\path\to\itasca-mcp\itasca-mcp-bridge
+
+# Subscription (latest)
+& "C:\Program Files\Itasca\Itasca Software Subscription\exe64\python310\python.exe" -m pip install --user -e C:\path\to\itasca-mcp\itasca-mcp-bridge
 ```
 
 Why use the embedded interpreter from a terminal:
 
-- It installs into the exact Python environment used by PFC.
-- It avoids relying on `subprocess` calls from inside the PFC console.
+- It installs into the exact Python environment used by the engine.
+- It avoids relying on `subprocess` calls from inside the engine console.
 - It is the most reliable workflow for editable installs.
 
 The bridge is stdlib-only (HTTP + SSE via `http.server`), so it has no runtime dependencies to pull in.
 
-## 5. Install from Inside PFC IPython
+## 5. Install from Inside the Engine's IPython Console
 
-For PyPI-based installation inside the PFC console, use the `addon.py` at the repository root — it handles both `pip.main(...)` (PFC 6/7) and `pip._internal.cli.main.main(...)` (PFC 9) automatically and starts the bridge.
+For PyPI-based installation inside the engine console, use the `addon.py` at the repository root — it handles both `pip.main(...)` (6.0/7.0) and `pip._internal.cli.main.main(...)` (Subscription) automatically and starts the bridge.
 
-For source installs, prefer the terminal-based embedded-interpreter workflow from Step 4 instead of trying to drive an editable install from inside the PFC GUI console.
+For source installs, prefer the terminal-based embedded-interpreter workflow from Step 4 instead of trying to drive an editable install from inside the engine GUI console.
 
 ## 6. Verify the Environment
 
 Verify the bridge package inside embedded Python:
 
 ```powershell
-& "C:\Program Files\Itasca\ItascaSoftware900\exe64\python310\python.exe" -c "import itasca_mcp_bridge; print(itasca_mcp_bridge.__version__)"
+& "C:\Program Files\Itasca\Itasca Software Subscription\exe64\python310\python.exe" -c "import itasca_mcp_bridge; print(itasca_mcp_bridge.__version__)"
 ```
 
-Then start the bridge in PFC and verify from your MCP client:
+Then start the bridge in the engine and verify from your MCP client:
 
-1. Start the bridge in PFC with `itasca_mcp_bridge.start()` or `%run .../start_bridge.py`
+1. Start the bridge in the engine with `itasca_mcp_bridge.start()` or `%run .../start_bridge.py`
 2. Restart the MCP client session
 3. Call `itasca_list_tasks`
 
@@ -146,6 +149,6 @@ For most day-to-day work:
 
 1. Run `uv sync --group dev`
 2. Point your MCP client at the local checkout with `uv run --directory`
-3. Use `%run .../itasca-mcp-bridge/start_bridge.py` inside PFC
+3. Use `%run .../itasca-mcp-bridge/start_bridge.py` inside the engine
 4. Run `uv run pytest tests`
 5. Restart the MCP client and bridge after changes when needed

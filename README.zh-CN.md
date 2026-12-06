@@ -131,7 +131,7 @@ itasca_mcp_bridge.start()
 ## 贡献
 
 欢迎提交 PR 和 Issue！[贡献指南](https://github.com/yusong652/itasca-mcp/blob/main/CONTRIBUTING.zh-CN.md)说明改动该落在哪里以及文档语料的组织方式，
-[开发者指南](https://github.com/yusong652/itasca-mcp/blob/main/docs/development/source-install.zh-CN.md)说明如何从源码安装。
+[源码安装指南](https://github.com/yusong652/itasca-mcp/blob/main/docs/development/source-install.zh-CN.md)说明如何从本地源码运行 itasca-mcp。
 
 ## 引用
 
