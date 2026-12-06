@@ -4,10 +4,15 @@
 
 Step-by-step recipes, each for one concrete task with itasca-mcp: configuring it, running simulations with an agent, or building on top of it. First-time setup is in the [README](../../README.md).
 
+## Set up and connect
+
 - [Use itasca-mcp for documentation only](docs-only.md)
 - [Change the bridge port](change-port.md)
 - [Run several engines at once](multiple-engines.md)
 - [Let the agent call the bridge over HTTP](bridge-http.md)
 - [Run an engine without the GUI](headless.md)
+
+## Run simulations with an agent
+
 - [Follow a long simulation and change it midway](long-run.md)
 - [Let the agent wait for a long simulation](wait-for-task.md)
