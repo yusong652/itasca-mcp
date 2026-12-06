@@ -10,7 +10,7 @@
 [![PyPI](https://img.shields.io/pypi/v/itasca-mcp)](https://pypi.org/project/itasca-mcp/)
 [![Downloads](https://static.pepy.tech/badge/itasca-mcp)](https://pepy.tech/project/itasca-mcp)
 [![GitHub stars](https://img.shields.io/github/stars/yusong652/itasca-mcp)](https://github.com/yusong652/itasca-mcp/stargazers)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/yusong652/itasca-mcp/blob/main/LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
 
 `itasca>model new ;now, with LLM.`
@@ -23,18 +23,18 @@
 
 ## Why itasca-mcp
 
-- **Agent and engine in separate processes** - the engine does not have to be a subprocess of the agent: it keeps its full GUI, and the same simulation stays reachable across sessions and across agents
-- **Human-agent interaction in the GUI** - the agent sees what you do in the engine GUI and you see what it runs and changes, so both work in the same engine at the same time
-- **Live REPL alongside running tasks** - the agent reads the engine state and intermediate results while a simulation runs, without stopping it
-- **Long simulations as background tasks** - the agent submits a script, follows its progress, and can interrupt it; the engine state is kept, so it can adjust and continue
-- **Searchable and browsable engine docs** - commands, Python API, FISH intrinsics, and reference docs for each engine and version; the agent looks up what the engine supports before writing code, reducing hallucinated commands
-- **Multi-client compatible** - works with Claude Code, Codex CLI, Antigravity CLI, GitHub Copilot CLI, OpenCode, toyoura-nagisa, and other MCP clients
+- **Agent and engine in separate processes** — the engine does not have to be a subprocess of the agent: it keeps its full GUI, and the same simulation stays reachable across sessions and across agents
+- **Human-agent interaction in the GUI** — the agent sees what you do in the engine GUI and you see what it runs and changes, so both work in the same engine at the same time
+- **Live REPL alongside running tasks** — the agent reads the engine state and intermediate results while a simulation runs, without stopping it
+- **Long simulations as background tasks** — the agent submits a script, follows its progress, and can interrupt it; the engine state is kept, so it can adjust and continue
+- **Searchable and browsable engine docs** — commands, Python API, FISH intrinsics, and reference docs for each engine and version; the agent looks up what the engine supports before writing code, reducing hallucinated commands
+- **Multi-client compatible** — works with Claude Code, Codex CLI, Antigravity CLI, GitHub Copilot CLI, OpenCode, toyoura-nagisa, and other MCP clients
 
 ## Tools (7)
 
-**2 documentation tools** — browse by path and search by keywords across the selected engine's commands, Python API, FISH intrinsics, and reference docs. No bridge required.
+**2 documentation tools** — browse by path and search by keywords across the selected engine's commands, Python API, FISH intrinsics, and reference docs. They work without an engine running.
 
-**5 execution tools** — interactive REPL, task submission, progress monitoring, interruption, and history. Requires bridge.
+**5 execution tools** — interactive REPL, task submission, progress monitoring, interruption, and history. They require the bridge, a small Python package that runs inside the engine.
 
 ## First-time Setup
 
@@ -103,13 +103,13 @@ import itasca_mcp_bridge
 itasca_mcp_bridge.start()
 ```
 
-If pip cannot reach PyPI, paste the contents of [`addon.py`](addon.py) into the engine's IPython console instead: it installs the bridge (with a mirror fallback) and starts it in one go.
+If pip cannot reach PyPI, paste the contents of [`addon.py`](https://github.com/yusong652/itasca-mcp/blob/main/addon.py) into the engine's IPython console instead: it installs the bridge (with a mirror fallback) and starts it in one go.
 
 </details>
 
 ### Verify
 
-Restart your AI agent and ask it to call `itasca_execute_code` to verify the connection.
+Restart your AI agent and ask it to call `itasca_execute_code` to verify the connection. If the call fails, see [Troubleshooting](https://github.com/yusong652/itasca-mcp/blob/main/docs/agentic/itasca-mcp-bootstrap.md#troubleshooting) in the bootstrap guide.
 
 ## Daily Startup
 
@@ -126,24 +126,12 @@ For unattended runs, an AI agent can also start the bridge itself in the engine'
 
 ## Cookbook
 
-The [cookbook](docs/cookbook/README.md) collects step-by-step recipes, each for one concrete task with itasca-mcp: configuring it, running simulations with an agent, or building on top of it. It is for users who have itasca-mcp running and want to do more with it, and for developers building agents, skills, and workflows on top of it.
-
-## Troubleshooting
-
-See [Troubleshooting](docs/agentic/itasca-mcp-bootstrap.md#troubleshooting) in the bootstrap guide.
-
-## Development
-
-See [Developer Guide: Install and Run from Source](docs/development/source-install.md).
-
-<a href="https://glama.ai/mcp/servers/yusong652/itasca-mcp">
-  <img width="200" height="105" src="https://glama.ai/mcp/servers/yusong652/itasca-mcp/badge" alt="itasca-mcp MCP server" />
-</a>
+The [cookbook](https://github.com/yusong652/itasca-mcp/blob/main/docs/cookbook/README.md) collects step-by-step recipes, each for one concrete task with itasca-mcp: configuring it, running simulations with an agent, or building on top of it. It is for users who have itasca-mcp running and want to do more with it, and for developers building agents, skills, and workflows on top of it.
 
 ## Contributing
 
-PRs and issues are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for where changes land and how the
-documentation corpus is structured, and the [Developer Guide](docs/development/source-install.md) for the
+PRs and issues are welcome! See [CONTRIBUTING.md](https://github.com/yusong652/itasca-mcp/blob/main/CONTRIBUTING.md) for where changes land and how the
+documentation corpus is structured, and the [Developer Guide](https://github.com/yusong652/itasca-mcp/blob/main/docs/development/source-install.md) for the
 source install.
 
 ## Citation
@@ -166,6 +154,10 @@ If you use itasca-mcp in your research, please cite the paper that describes it:
 
 ## License
 
-MIT - see [LICENSE](LICENSE).
+MIT — see [LICENSE](https://github.com/yusong652/itasca-mcp/blob/main/LICENSE).
+
+<a href="https://glama.ai/mcp/servers/yusong652/itasca-mcp">
+  <img width="200" height="105" src="https://glama.ai/mcp/servers/yusong652/itasca-mcp/badge" alt="itasca-mcp MCP server" />
+</a>
 
 <!-- mcp-name: io.github.yusong652/itasca-mcp -->

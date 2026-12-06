@@ -10,7 +10,7 @@
 [![PyPI](https://img.shields.io/pypi/v/itasca-mcp)](https://pypi.org/project/itasca-mcp/)
 [![Downloads](https://static.pepy.tech/badge/itasca-mcp)](https://pepy.tech/project/itasca-mcp)
 [![GitHub stars](https://img.shields.io/github/stars/yusong652/itasca-mcp)](https://github.com/yusong652/itasca-mcp/stargazers)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/yusong652/itasca-mcp/blob/main/LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
 
 `itasca>model new ;now, with LLM.`
@@ -32,9 +32,9 @@
 
 ## 工具（7）
 
-**2 个文档工具** — 按路径浏览、按关键词搜索所选引擎的命令、Python API、FISH 内置函数及参考文档。无需 bridge。
+**2 个文档工具** — 按路径浏览、按关键词搜索所选引擎的命令、Python API、FISH 内置函数及参考文档。不启动引擎也能用。
 
-**5 个执行工具** — 交互式 REPL、任务提交、进度监控、中断和历史浏览。需要 bridge。
+**5 个执行工具** — 交互式 REPL、任务提交、进度监控、中断和历史浏览。需要 bridge：一个在引擎内运行的 Python 小包。
 
 ## 首次启动配置
 
@@ -103,13 +103,13 @@ import itasca_mcp_bridge
 itasca_mcp_bridge.start()
 ```
 
-如果 pip 连不上 PyPI，可以改为把 [`addon.py`](addon.py) 的内容粘贴到引擎的 IPython 控制台里运行：它会安装 bridge（带镜像源回退）并直接启动。
+如果 pip 连不上 PyPI，可以改为把 [`addon.py`](https://github.com/yusong652/itasca-mcp/blob/main/addon.py) 的内容粘贴到引擎的 IPython 控制台里运行：它会安装 bridge（带镜像源回退）并直接启动。
 
 </details>
 
 ### 验证
 
-重启你的 AI 智能体，让它调用 `itasca_execute_code` 来验证连接是否正常。
+重启你的 AI 智能体，让它调用 `itasca_execute_code` 来验证连接是否正常。如果调用失败，见 bootstrap 指南的[故障排查章节](https://github.com/yusong652/itasca-mcp/blob/main/docs/agentic/itasca-mcp-bootstrap.md#troubleshooting)。
 
 ## 日常启动
 
@@ -126,24 +126,12 @@ itasca_mcp_bridge.start()
 
 ## Cookbook
 
-[Cookbook](docs/cookbook/README.zh-CN.md) 收录可以照着做的配方，每篇解决一件用 itasca-mcp 做的具体的事：怎么配置、怎么和智能体一起跑模拟、怎么在它之上做开发。面向已经跑通 itasca-mcp、想进一步用起来的用户，以及在其上开发智能体、skills 和工作流的开发者。
-
-## 故障排查
-
-详见 bootstrap 指南中的[故障排查章节](docs/agentic/itasca-mcp-bootstrap.md#troubleshooting)。
-
-## 开发
-
-详见 [开发者指南：从源码安装与运行](docs/development/source-install.zh-CN.md)。
-
-<a href="https://glama.ai/mcp/servers/yusong652/itasca-mcp">
-  <img width="200" height="105" src="https://glama.ai/mcp/servers/yusong652/itasca-mcp/badge" alt="itasca-mcp MCP server" />
-</a>
+[Cookbook](https://github.com/yusong652/itasca-mcp/blob/main/docs/cookbook/README.zh-CN.md) 收录可以照着做的配方，每篇解决一件用 itasca-mcp 做的具体的事：怎么配置、怎么和智能体一起跑模拟、怎么在它之上做开发。面向已经跑通 itasca-mcp、想进一步用起来的用户，以及在其上开发智能体、skills 和工作流的开发者。
 
 ## 贡献
 
-欢迎提交 PR 和 Issue！[贡献指南](CONTRIBUTING.zh-CN.md)说明改动该落在哪里以及文档语料的组织方式，
-[开发者指南](docs/development/source-install.zh-CN.md)说明如何从源码安装。
+欢迎提交 PR 和 Issue！[贡献指南](https://github.com/yusong652/itasca-mcp/blob/main/CONTRIBUTING.zh-CN.md)说明改动该落在哪里以及文档语料的组织方式，
+[开发者指南](https://github.com/yusong652/itasca-mcp/blob/main/docs/development/source-install.zh-CN.md)说明如何从源码安装。
 
 ## 引用
 
@@ -165,4 +153,8 @@ itasca_mcp_bridge.start()
 
 ## 许可证
 
-MIT，详见 [LICENSE](LICENSE)。
+MIT，详见 [LICENSE](https://github.com/yusong652/itasca-mcp/blob/main/LICENSE)。
+
+<a href="https://glama.ai/mcp/servers/yusong652/itasca-mcp">
+  <img width="200" height="105" src="https://glama.ai/mcp/servers/yusong652/itasca-mcp/badge" alt="itasca-mcp MCP server" />
+</a>
