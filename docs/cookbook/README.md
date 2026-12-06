@@ -9,3 +9,5 @@ Step-by-step recipes, each for one concrete task with itasca-mcp: configuring it
 - [Run several engines at once](multiple-engines.md)
 - [Let the agent call the bridge over HTTP](bridge-http.md)
 - [Run an engine without the GUI](headless.md)
+- [Follow a long simulation and change it midway](long-run.md)
+- [Let the agent wait for a long simulation](wait-for-task.md)

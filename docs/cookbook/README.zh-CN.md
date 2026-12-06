@@ -9,3 +9,5 @@
 - [同时运行多个引擎](multiple-engines.zh-CN.md)
 - [让智能体直接用 HTTP 调用 bridge](bridge-http.zh-CN.md)
 - [不开 GUI 运行引擎](headless.zh-CN.md)
+- [盯一个长时仿真，中途改参数接着算](long-run.zh-CN.md)
+- [让智能体等待长时仿真](wait-for-task.zh-CN.md)
