@@ -122,7 +122,7 @@ itasca_mcp_bridge.start()
 
 `start()` checks PyPI for a newer bridge release and self-upgrades before starting. The MCP client config persists.
 
-For unattended runs, an AI agent can also start the bridge itself in the engine's console build (`*_console.exe`), without the GUI.
+For unattended runs, an AI agent can also start the bridge itself in the engine's console build (`*_console.exe`), without the GUI: see [Run an engine without the GUI](https://github.com/yusong652/itasca-mcp/blob/main/docs/cookbook/headless.md).
 
 ## Cookbook
 
