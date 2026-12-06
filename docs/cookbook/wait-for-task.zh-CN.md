@@ -18,14 +18,24 @@
 ## 按条件唤醒
 
 ```text
-让脚本每个阶段结束后往 progress.txt 追加一行，等最大颗粒速度低于 1e-4 m/s 时
-在里面写一行 SETTLED。然后在后台等这个文件里出现 SETTLED，最多等八个小时。
+让脚本每个阶段结束后往 progress.csv 追加一行：阶段、循环步数、最大颗粒速度，
+再加一列状态，最大颗粒速度低于 2e-3 m/s 时写 settled。
+然后在后台等这个文件里出现 settled 的那一行，最多等八个小时。
+```
+
+文件每个阶段多一行：
+
+```text
+stage,cycle,max_ball_speed,status
+1,20000,3.647e-02,running
+2,40000,4.156e-03,running
+3,60000,1.969e-03,settled
 ```
 
 智能体的后台命令是类似这样的循环，命令返回后它接着往下做：
 
 ```bash
-until grep -q "SETTLED" progress.txt; do sleep 60; done
+until grep -q "settled" progress.csv; do sleep 60; done
 ```
 
 两个细节让这种做法可靠：

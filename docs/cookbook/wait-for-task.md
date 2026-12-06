@@ -18,21 +18,31 @@ The agent starts a background command that sleeps for the interval. When it retu
 ## Wake on a condition
 
 ```text
-Have the script append a line to progress.txt after every stage, and write
-SETTLED there once the largest ball speed is below 1e-4 m/s. Then wait in the
-background until SETTLED is in that file, for eight hours at most.
+Have the script append a row to progress.csv after every stage: stage, cycle,
+largest ball speed, and a status that reads settled once the speed is below
+2e-3 m/s. Then wait in the background until a row says settled, for eight
+hours at most.
+```
+
+The file then grows one row per stage:
+
+```text
+stage,cycle,max_ball_speed,status
+1,20000,3.647e-02,running
+2,40000,4.156e-03,running
+3,60000,1.969e-03,settled
 ```
 
 The agent's background command is a loop like this one, and the agent picks up when it returns:
 
 ```bash
-until grep -q "SETTLED" progress.txt; do sleep 60; done
+until grep -q "settled" progress.csv; do sleep 60; done
 ```
 
 Two details make this reliable:
 
 - **Wait on a file the script writes itself.** It is on disk the moment the script writes it. The task's output is kept by the bridge and is read through `itasca_check_task_status`.
-- **Give the wait a time limit.** It brings the agent back when a run fails before it writes the line.
+- **Give the wait a time limit.** It brings the agent back when a run fails before it writes that row.
 
 If the engine runs on another machine, the agent's shell does not see that file. It can ask the bridge in the same kind of loop: see [Let the agent call the bridge over HTTP](bridge-http.md).
 
