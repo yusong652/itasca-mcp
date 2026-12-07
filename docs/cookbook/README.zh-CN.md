@@ -21,4 +21,5 @@
 - [什么时候写文件](when-to-write.zh-CN.md)
 - [什么时候打印](when-to-print.zh-CN.md)
 - [让智能体等待长时仿真](wait-for-task.zh-CN.md)
+- [在新会话里接着做](new-session.zh-CN.md)
 - [通过 GUI 的 plot 进行人机交互](gui-plot.zh-CN.md)

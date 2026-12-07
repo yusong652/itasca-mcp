@@ -21,4 +21,5 @@ Frequently asked questions and working solutions for common situations, collecte
 - [When to write a file](when-to-write.md)
 - [When to print](when-to-print.md)
 - [Let the agent wait for a long simulation](wait-for-task.md)
+- [Carry on in a new session](new-session.md)
 - [Interact through the GUI plot](gui-plot.md)
