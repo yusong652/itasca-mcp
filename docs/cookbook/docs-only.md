@@ -40,7 +40,3 @@ Two things to know before others can reach it:
 
 - **Run it on a machine without an engine.** The execution tools are listed too; with no bridge to reach they answer `bridge_unavailable`.
 - **The server has no login of its own.** On a public address, put it behind a reverse proxy that adds HTTPS and whatever access control you want.
-
-## Check
-
-Ask the agent to search the docs for `ball create` in PFC. It answers from `itasca_query_doc`, with no engine running.

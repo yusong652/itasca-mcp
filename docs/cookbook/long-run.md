@@ -43,13 +43,4 @@ The agent interrupts the task. The engine keeps the model as it is at that momen
 
 Because the interrupted state stays in the engine, the script does not need to write a `.sav` checkpoint at every stage just to be able to continue, which saves disk writes and space. Save the states you want to keep after the engine is closed.
 
-## Check
-
-Ask the agent to list the tasks. It shows the interrupted one and the one that continued:
-
-```text
-af320a  completed    continue settling with more damping
-bd5afa  interrupted  settle 400 balls in 40 stages
-```
-
 For a run of several hours, see [Let the agent wait for a long simulation](wait-for-task.md).

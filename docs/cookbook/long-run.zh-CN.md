@@ -43,13 +43,4 @@ STAGE 1/40  cycle 20000  max ball speed 3.647e-02 m/s
 
 中断时的状态就留在引擎里，所以脚本不必为了能接着算而在每个阶段都存一个 `.sav` 检查点，省下磁盘读写和空间。引擎关闭之后还想留着的状态，再保存。
 
-## 验证
-
-让智能体列出任务。会看到被中断的那个和接着算的那个：
-
-```text
-af320a  completed    continue settling with more damping
-bd5afa  interrupted  settle 400 balls in 40 stages
-```
-
 要跑好几个小时的仿真，见[让智能体等待长时仿真](wait-for-task.zh-CN.md)。
