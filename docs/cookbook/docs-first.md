@@ -6,8 +6,7 @@ ITASCA documentation comes in many kinds and many versions, and the same thing i
 
 ```text
 Before you write a command, a Python call or a FISH function, look it up in the
-documentation tools and use the spelling you find there. When the engine
-rejects something, look it up again instead of trying another spelling.
+documentation tools and use the spelling you find there.
 ```
 
 A skill therefore does not have to carry command syntax: write what to do, and leave the spelling to the lookup.
