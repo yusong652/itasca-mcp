@@ -2,7 +2,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-Step-by-step recipes, each for one concrete task with itasca-mcp: configuring it, running simulations with an agent, or building on top of it. First-time setup is in the [README](../../README.md).
+Frequently asked questions and working solutions for common situations, collected by the developers of itasca-mcp: the best practices for using it. It is written especially for developers of AI agents in geotechnical engineering, authors of skill projects, and developers in related fields. First-time setup is in the [README](../../README.md).
 
 ## Set up and connect
 
