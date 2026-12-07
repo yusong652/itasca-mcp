@@ -4,4 +4,4 @@
 
 ITASCA documentation comes in many kinds and many versions: five engines, several versions of each, and for each one commands, the Python API, FISH intrinsics and reference pages. The agent has access to all of it.
 
-What the agent writes therefore does not have to come from memory: having it look up the docs before it runs anything effectively reduces hallucinated commands.
+Having the agent look up the docs before it writes a command, a Python call or a FISH function effectively reduces hallucinated commands.
