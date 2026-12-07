@@ -16,6 +16,7 @@ Frequently asked questions and working solutions for common situations, collecte
 
 - [Start from an existing project](existing-project.md)
 - [Look up the docs before running code](docs-first.md)
+- [REPL or task](repl-or-task.md)
 - [Follow a long simulation and change it midway](long-run.md)
 - [When to save the model](when-to-save.md)
 - [When to write a file](when-to-write.md)
