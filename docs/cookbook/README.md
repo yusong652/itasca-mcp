@@ -16,5 +16,7 @@ Frequently asked questions and working solutions for common situations, collecte
 
 - [Start from an existing project](existing-project.md)
 - [Follow a long simulation and change it midway](long-run.md)
-- [When to save the model and when to write data](save-and-write.md)
+- [When to save the model](when-to-save.md)
+- [When to write a file](when-to-write.md)
+- [When to print](when-to-print.md)
 - [Let the agent wait for a long simulation](wait-for-task.md)
