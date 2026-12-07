@@ -2,7 +2,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-可以照着做的配方，每篇解决一件用 itasca-mcp 做的具体的事：怎么配置、怎么和智能体一起跑模拟、怎么在它之上做开发。首次配置见 [README](../../README.zh-CN.md)。
+这里是 itasca-mcp 的开发者整理的常见问题，以及一些常见场景下好用的处理办法，讲的是 itasca-mcp 的最佳实践。尤其适合岩土方向的 AI 智能体开发者、skill 项目的作者，以及相关领域的开发者阅读。首次配置见 [README](../../README.zh-CN.md)。
 
 ## 配置与连接
 

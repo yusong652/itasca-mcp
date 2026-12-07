@@ -126,7 +126,7 @@ For unattended runs, an AI agent can also start the bridge itself in the engine'
 
 ## Cookbook
 
-The [cookbook](https://github.com/yusong652/itasca-mcp/blob/main/docs/cookbook/README.md) collects step-by-step recipes, each for one concrete task with itasca-mcp: configuring it, running simulations with an agent, or building on top of it. It is for users who have itasca-mcp running and want to do more with it, and for developers building agents, skills, and workflows on top of it.
+The [cookbook](https://github.com/yusong652/itasca-mcp/blob/main/docs/cookbook/README.md) collects frequently asked questions and working solutions for common situations, put together by the developers of itasca-mcp: the best practices for using it. It is written especially for developers of AI agents in geotechnical engineering, authors of skill projects, and developers in related fields.
 
 ## Contributing
 

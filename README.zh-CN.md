@@ -126,7 +126,7 @@ itasca_mcp_bridge.start()
 
 ## Cookbook
 
-[Cookbook](https://github.com/yusong652/itasca-mcp/blob/main/docs/cookbook/README.zh-CN.md) 收录可以照着做的配方，每篇解决一件用 itasca-mcp 做的具体的事：怎么配置、怎么和智能体一起跑模拟、怎么在它之上做开发。面向已经跑通 itasca-mcp、想进一步用起来的用户，以及在其上开发智能体、skills 和工作流的开发者。
+[Cookbook](https://github.com/yusong652/itasca-mcp/blob/main/docs/cookbook/README.zh-CN.md) 收录 itasca-mcp 的开发者整理的常见问题，以及一些常见场景下好用的处理办法，讲的是 itasca-mcp 的最佳实践。尤其适合岩土方向的 AI 智能体开发者、skill 项目的作者，以及相关领域的开发者阅读。
 
 ## 贡献
 
