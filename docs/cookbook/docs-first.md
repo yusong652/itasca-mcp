@@ -2,11 +2,6 @@
 
 [English](docs-first.md) | [简体中文](docs-first.zh-CN.md)
 
-ITASCA documentation comes in many kinds and many versions, and the same thing is often spelled differently from one engine or version to the next. What an agent remembers is a mixture of them all, so have it look up what it is about to use before it writes: this effectively reduces hallucinated commands.
+ITASCA documentation comes in many kinds and many versions: five engines, several versions of each, and for each one commands, the Python API, FISH intrinsics and reference pages. The agent has access to all of it.
 
-```text
-Before you write a command, a Python call or a FISH function, look it up in the
-documentation tools and use the spelling you find there.
-```
-
-A skill therefore does not have to carry command syntax: write what to do, and leave the spelling to the lookup.
+What the agent writes therefore does not have to come from memory: having it look up the docs before it runs anything effectively reduces hallucinated commands.
