@@ -11,6 +11,12 @@
 ```bash
 # Claude Code
 claude mcp add itasca-mcp -- uvx itasca-mcp
+
+# Codex / Codex-cli
+codex mcp add itasca-mcp -- uvx itasca-mcp
+
+# Antigravity CLI
+agy mcp add itasca-mcp uvx itasca-mcp
 ```
 
 其他智能体的注册方式见 [README](../../README.zh-CN.md#手动配置)。然后直接问，例如：
@@ -34,6 +40,12 @@ uvx itasca-mcp --transport http --host 0.0.0.0 --port 8000
 ```bash
 # Claude Code
 claude mcp add --transport http itasca-docs http://<server>:8000/mcp
+
+# Codex / Codex-cli
+codex mcp add itasca-docs --url http://<server>:8000/mcp
+
+# Antigravity CLI
+agy mcp add itasca-docs http://<server>:8000/mcp
 ```
 
 让别人能访问之前，有两件事要知道：
