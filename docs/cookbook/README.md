@@ -14,5 +14,6 @@ Step-by-step recipes, each for one concrete task with itasca-mcp: configuring it
 
 ## Run simulations with an agent
 
+- [Start from an existing project](existing-project.md)
 - [Follow a long simulation and change it midway](long-run.md)
 - [Let the agent wait for a long simulation](wait-for-task.md)
