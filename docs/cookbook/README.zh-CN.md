@@ -15,6 +15,7 @@
 ## 和智能体一起跑模拟
 
 - [从已有项目开始](existing-project.zh-CN.md)
+- [先查文档再执行](docs-first.zh-CN.md)
 - [盯一个长时仿真，中途改参数接着算](long-run.zh-CN.md)
 - [什么时候存档](when-to-save.zh-CN.md)
 - [什么时候写文件](when-to-write.zh-CN.md)
