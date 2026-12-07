@@ -32,6 +32,14 @@ Give each entry its own name and its bridge's port:
 # Claude Code
 claude mcp add itasca-pfc -- uvx itasca-mcp --bridge-port 9001
 claude mcp add itasca-flac -- uvx itasca-mcp --bridge-port 9002
+
+# Codex / Codex-cli
+codex mcp add itasca-pfc -- uvx itasca-mcp --bridge-port 9001
+codex mcp add itasca-flac -- uvx itasca-mcp --bridge-port 9002
+
+# Antigravity CLI
+agy mcp add itasca-pfc -- uvx itasca-mcp --bridge-port 9001
+agy mcp add itasca-flac -- uvx itasca-mcp --bridge-port 9002
 ```
 
 Or in the MCP config file:
