@@ -44,7 +44,3 @@ until grep -q "settled" progress.csv; do sleep 60; done
 - **给等待设一个时限。** 任务还没写出那一行就失败时，时限能把智能体叫回来。
 
 如果引擎在另一台机器上，智能体的 shell 看不到这个文件。它可以用同样的循环去问 bridge：见[让智能体直接用 HTTP 调用 bridge](bridge-http.zh-CN.md)。
-
-## 验证
-
-问智能体它在等什么。它会说出一条后台命令，并且在这条命令返回之前不占用对话轮次。

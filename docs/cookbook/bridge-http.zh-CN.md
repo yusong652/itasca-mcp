@@ -45,11 +45,3 @@ curl -s http://localhost:9002/execute_code -d '{"code": "import os\nprint(os.get
 
 - **文档。** 文档工具来自 `itasca-mcp` 这一项注册，不需要 bridge，所以这一项要保留。
 - **你在 GUI 里的操作。** MCP 工具会把你在 GUI 里的操作附在每次响应里。走 HTTP 时，智能体需要的时候用 `console_history` 命令去取。
-
-## 验证
-
-用浏览器打开 `http://localhost:9002/health`，bridge 会返回它的版本：
-
-```json
-{"status": "success", "version": "0.6.18", "runtime_mode": "gui"}
-```

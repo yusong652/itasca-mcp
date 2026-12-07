@@ -45,7 +45,3 @@ Two details make this reliable:
 - **Give the wait a time limit.** It brings the agent back when a run fails before it writes that row.
 
 If the engine runs on another machine, the agent's shell does not see that file. It can ask the bridge in the same kind of loop: see [Let the agent call the bridge over HTTP](bridge-http.md).
-
-## Check
-
-Ask the agent what it is waiting on. It names a background command, and it takes no turns until that command returns.

@@ -40,7 +40,3 @@ claude mcp add --transport http itasca-docs http://<server>:8000/mcp
 
 - **放在没有引擎的机器上运行。** 执行工具也会列出来；连不到 bridge 时它们返回 `bridge_unavailable`。
 - **服务本身没有登录。** 放到公网地址上时，前面加一层反向代理，由它提供 HTTPS 和你需要的访问控制。
-
-## 验证
-
-让智能体在文档里搜 PFC 的 `ball create`。它会用 `itasca_query_doc` 回答，全程没有引擎在运行。

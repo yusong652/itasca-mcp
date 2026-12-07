@@ -45,11 +45,3 @@ The commands are the ones behind the execution tools: `execute_code`, `execute_t
 
 - **Documentation.** The documentation tools come from the `itasca-mcp` entry and need no bridge, so keep that entry.
 - **What you do in the GUI.** The MCP tools attach your GUI activity to each response. Over HTTP the agent asks for it with the `console_history` command when it needs it.
-
-## Check
-
-Open `http://localhost:9002/health` in a browser. The bridge answers with its version:
-
-```json
-{"status": "success", "version": "0.6.18", "runtime_mode": "gui"}
-```
