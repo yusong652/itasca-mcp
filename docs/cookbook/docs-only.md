@@ -11,6 +11,12 @@ Register the MCP server and stop there:
 ```bash
 # Claude Code
 claude mcp add itasca-mcp -- uvx itasca-mcp
+
+# Codex / Codex-cli
+codex mcp add itasca-mcp -- uvx itasca-mcp
+
+# Antigravity CLI
+agy mcp add itasca-mcp uvx itasca-mcp
 ```
 
 The other agents register it as in the [README](../../README.md#manual-setup). Then ask, for example:
@@ -34,6 +40,12 @@ Each agent registers the address, which ends in `/mcp`:
 ```bash
 # Claude Code
 claude mcp add --transport http itasca-docs http://<server>:8000/mcp
+
+# Codex / Codex-cli
+codex mcp add itasca-docs --url http://<server>:8000/mcp
+
+# Antigravity CLI
+agy mcp add itasca-docs http://<server>:8000/mcp
 ```
 
 Two things to know before others can reach it:
