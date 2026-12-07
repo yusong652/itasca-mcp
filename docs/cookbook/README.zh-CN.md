@@ -16,4 +16,5 @@
 
 - [从已有项目开始](existing-project.zh-CN.md)
 - [盯一个长时仿真，中途改参数接着算](long-run.zh-CN.md)
+- [什么时候存档，什么时候把数据写到本地](save-and-write.zh-CN.md)
 - [让智能体等待长时仿真](wait-for-task.zh-CN.md)
