@@ -208,7 +208,12 @@ ScriptPath = Annotated[
 TaskDescription = Annotated[
     str,
     AfterValidator(validate_task_description),
-    Field(..., min_length=1, max_length=DESCRIPTION_MAX_LENGTH, description="Brief task purpose"),
+    Field(
+        ...,
+        min_length=1,
+        max_length=DESCRIPTION_MAX_LENGTH,
+        description="Brief task purpose; itasca_list_tasks shows it, so a later session can tell what the task was",
+    ),
 ]
 
 SkipNewestTasks = Annotated[
