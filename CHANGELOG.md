@@ -45,6 +45,65 @@ section exists.
 
 ## [Unreleased]
 
+## [0.11.10] - 2026-12-08
+
+### Fixed
+
+- A running task whose script keeps a top-level variable called `result`
+  no longer fails when `itasca_execute_code` is called during the run.
+  Snippets and task scripts share one namespace, and the bridge used to
+  delete `result` from it before every run: one read-only query was
+  enough to end such a task with `NameError`. Fixed in
+  `itasca-mcp-bridge` 0.6.19, which `start()` picks up on its own.
+  Verified live on a PFC3D 9 console.
+
+### Removed
+
+- The `result` field of `itasca_execute_code` and
+  `itasca_check_task_status` responses, which that deletion served. A
+  snippet or script returns what it prints: a bare expression such as
+  `itasca.ball.count()` now comes back with an empty output, so print
+  the values you want back. Clients that call the bridge's HTTP API
+  directly no longer find `data.result` either.
+
+### Changed
+
+- The `itasca_execute_code` description states up front that the call
+  blocks until the code finishes or times out, is not tracked as a task,
+  and when to submit a task instead; the paragraph used to come last. It
+  no longer says the tool returns "immediately", no longer calls a
+  `program call` run "interruptible" (only the timeout stops a snippet),
+  and gives the pre-9 engines' Python as 3.6.
+- `itasca_execute_code` and `itasca_execute_task` each say that the
+  engine keeps its state however a run ends: finished, failed, timed out
+  or interrupted. Until now only `itasca_interrupt_task` said so.
+- The `program call` rule in both tools says "a data file" in place of a
+  list of PFC file extensions.
+- The `description` parameter of `itasca_execute_task` says what it is
+  for: `itasca_list_tasks` shows it, so a later session can tell the
+  tasks apart.
+
+### Documentation
+
+- The cookbook grows from two recipes to seventeen, in two groups. It is
+  introduced as what it is: frequently asked questions and working
+  solutions collected by the developers, written especially for
+  developers of geotechnical AI agents and authors of skill projects.
+  - Set up and connect: using itasca-mcp for documentation only, calling
+    the bridge over HTTP, and running an engine without the GUI join the
+    two existing recipes.
+  - Run simulations with an agent: checking the engine's state before
+    starting, starting from an existing project, looking up the docs
+    before running code, REPL or task, following a long simulation and
+    changing it midway, when to save, write and print, estimating the
+    run time from the task status, letting the agent wait for a long
+    simulation, carrying on in a new session, and interacting through
+    the GUI plot.
+- The README's Daily Startup section points to the recipe for starting
+  the bridge in an engine's console build.
+- The bootstrap guide's success example shows the key the tool returns
+  (`output`).
+
 ## [0.11.9] - 2026-12-06
 
 ### Fixed
