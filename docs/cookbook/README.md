@@ -14,6 +14,7 @@ Frequently asked questions and working solutions for common situations, collecte
 
 ## Run simulations with an agent
 
+- [Check the engine's state before starting](initial-check.md)
 - [Start from an existing project](existing-project.md)
 - [Look up the docs before running code](docs-first.md)
 - [REPL or task](repl-or-task.md)
