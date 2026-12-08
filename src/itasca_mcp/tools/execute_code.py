@@ -37,7 +37,9 @@ def register(mcp: FastMCP) -> None:
         Returns what the code prints, so print the values you want back.
         Code runs in the engine's main thread, sharing the same __main__
         namespace as any running task — side effects persist and are
-        immediately visible to the task on its next cycle.
+        immediately visible to the task on its next cycle. Whatever
+        the code changed before it ended stays in the engine, whether
+        it finished, raised an error or timed out.
 
         The tool stays responsive while a task submitted via
         itasca_execute_task is cycling (calls interleave at cycle
