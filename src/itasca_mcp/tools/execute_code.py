@@ -71,10 +71,10 @@ def register(mcp: FastMCP) -> None:
           legacy bare `define`) goes whole, through its `end`, in ONE
           itasca.command() string; a command that opens a block without
           closing it is rejected with an error.
-        - `program call '<file>'` (.p3dat / .p2dat / .dat / ...) is
-          supported: the bridge runs the file inline, one command per
-          engine call, so the bridge stays reachable and the file's
-          output arrives command by command.
+        - `program call '<file>'` (a data file) is supported: the
+          bridge runs the file inline, one command per engine call,
+          so the bridge stays reachable and the file's output
+          arrives command by command.
         """
         try:
             client = await get_bridge_client()
