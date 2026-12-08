@@ -25,7 +25,9 @@ def register(mcp: FastMCP) -> None:
 
         Returns a task_id immediately; the script runs in the background
         whether or not it is checked, and its output stays readable after
-        it ends. Companion tools manage the lifecycle:
+        it ends. However the task ends (completed, failed or
+        interrupted), the engine state stays as the script left it.
+        Companion tools manage the lifecycle:
         - itasca_check_task_status: read output, progress, and final status
         - itasca_interrupt_task: cancel a running task
         - itasca_list_tasks: browse task history
@@ -54,9 +56,9 @@ def register(mcp: FastMCP) -> None:
           legacy bare `define`) goes whole, through its `end`, in ONE
           itasca.command() string; a command that opens a block without
           closing it is rejected with an error.
-        - `program call '<file>'` (.p3dat / .p2dat / .dat / ...) is
-          supported: the bridge runs the file inline, one command per
-          engine call, so the bridge stays reachable, the task stays
+        - `program call '<file>'` (a data file) is supported: the
+          bridge runs the file inline, one command per engine call,
+          so the bridge stays reachable, the task stays
           interruptible, and the file's output lands in the task log
           command by command.
         """

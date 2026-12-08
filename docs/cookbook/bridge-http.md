@@ -36,7 +36,7 @@ curl -s http://localhost:9002/execute_code -d '{"code": "import os\nprint(os.get
 ```
 
 ```json
-{"type": "execute_code_result", "request_id": "unknown", "execution_path": "queue", "status": "success", "message": "Code executed successfully", "data": {"output": "/workspace\n", "result": null}}
+{"type": "execute_code_result", "request_id": "unknown", "execution_path": "queue", "status": "success", "message": "Code executed successfully", "data": {"output": "/workspace\n"}}
 ```
 
 The commands are the ones behind the execution tools: `execute_code`, `execute_task`, `check_task_status`, `interrupt_task`, and `list_tasks`. An agent finds their fields by trying: an error reply names the field that is missing, or lists the available commands. They are also listed in the [bridge README](https://github.com/yusong652/itasca-mcp-bridge#http-protocol).

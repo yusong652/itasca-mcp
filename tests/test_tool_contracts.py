@@ -61,7 +61,6 @@ def _build_response(msg_type, req):
                     "script_path": stored["script_path"],
                     "description": stored["description"],
                     "output": "Cycle 100: unbalanced=1e-3\nCycle 200: unbalanced=5e-4\n",
-                    "result": None,
                     "error": None,
                 },
             }
@@ -116,7 +115,6 @@ def _build_response(msg_type, req):
             "message": "Code executed",
             "data": {
                 "output": "42\n",
-                "result": 42,
             },
         }
 
@@ -391,9 +389,7 @@ async def test_execute_code_success_fields(mock_bridge):
     if parsed:
         assert parsed["ok"] is True
         data = parsed["data"]
-        assert "output" in data
-        assert "result" in data
-        assert data["result"] == 42
+        assert data["output"] == "42\n"
 
 
 # ── itasca_list_tasks (continued) ──────────────────────────

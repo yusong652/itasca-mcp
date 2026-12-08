@@ -27,10 +27,19 @@ def register(mcp: FastMCP) -> None:
     ) -> dict[str, Any]:
         """Execute Python code synchronously in the running Itasca engine process.
 
-        Returns stdout and an optional result variable immediately.
+        Synchronous semantics: the request blocks until the code
+        finishes or hits the timeout (default 10s, max 20s), and
+        output is returned in full. The call is not tracked by
+        itasca_list_tasks and cannot be interrupted mid-execution.
+        For cancellable, pollable, or background work, submit via
+        itasca_execute_task instead.
+
+        Returns what the code prints, so print the values you want back.
         Code runs in the engine's main thread, sharing the same __main__
         namespace as any running task — side effects persist and are
-        immediately visible to the task on its next cycle.
+        immediately visible to the task on its next cycle. Whatever
+        the code changed before it ended stays in the engine, whether
+        it finished, raised an error or timed out.
 
         The tool stays responsive while a task submitted via
         itasca_execute_task is cycling (calls interleave at cycle
@@ -46,7 +55,7 @@ def register(mcp: FastMCP) -> None:
         - Create and export plots: itasca.command('plot ...')
 
         Environment: the engine's embedded Python interpreter
-        (Itasca 9+ → Python 3.10, pre-9 → Python 3.6 or older; the
+        (Itasca 9+ → Python 3.10, pre-9 → Python 3.6; the
         product+version is encoded in sys.executable, e.g. PFC900).
         When unsure, check sys.version_info before relying on newer
         syntax.
@@ -62,18 +71,10 @@ def register(mcp: FastMCP) -> None:
           legacy bare `define`) goes whole, through its `end`, in ONE
           itasca.command() string; a command that opens a block without
           closing it is rejected with an error.
-        - `program call '<file>'` (.p3dat / .p2dat / .dat / ...) is
-          supported: the bridge runs the file inline, one command per
-          engine call, so the bridge stays reachable, the run stays
-          interruptible, and the file's output arrives command by
-          command.
-
-        Synchronous semantics: the request blocks until the code
-        finishes or hits the timeout (default 10s, max 20s), and
-        output is returned in full. The call is not tracked by
-        itasca_list_tasks and cannot be interrupted mid-execution.
-        For cancellable, pollable, or background work, submit via
-        itasca_execute_task instead.
+        - `program call '<file>'` (a data file) is supported: the
+          bridge runs the file inline, one command per engine call,
+          so the bridge stays reachable and the file's output
+          arrives command by command.
         """
         try:
             client = await get_bridge_client()
@@ -151,7 +152,5 @@ def register(mcp: FastMCP) -> None:
         result_data: dict[str, Any] = {
             "output": data.get("output") or "(no output)",
         }
-        if data.get("result") is not None:
-            result_data["result"] = data["result"]
 
         return build_ok(result_data)
