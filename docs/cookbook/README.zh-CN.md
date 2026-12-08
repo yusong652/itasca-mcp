@@ -14,6 +14,7 @@
 
 ## 和智能体一起跑模拟
 
+- [开始之前先检查引擎的状态](initial-check.zh-CN.md)
 - [从已有项目开始](existing-project.zh-CN.md)
 - [先查文档再执行](docs-first.zh-CN.md)
 - [用 REPL 还是提交任务](repl-or-task.zh-CN.md)
