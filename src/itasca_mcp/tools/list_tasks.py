@@ -36,7 +36,7 @@ def register(mcp: FastMCP) -> None:
         survives GUI restarts. Use this to recover a task_id from an
         earlier session, to see what is running or recently finished, or
         as a cheap bridge-connectivity check. For a task's output and
-        result use itasca_check_task_status; to submit a script use
+        final status use itasca_check_task_status; to submit a script use
         itasca_execute_task.
         """
         try:
