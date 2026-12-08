@@ -244,8 +244,7 @@ Success example (shape may vary by client):
 {
   "ok": true,
   "data": {
-    "stdout": "hello from ITASCA\n",
-    "result": null
+    "output": "hello from ITASCA\n"
   }
 }
 ```

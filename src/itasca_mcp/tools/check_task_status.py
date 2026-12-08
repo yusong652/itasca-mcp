@@ -114,8 +114,6 @@ def register(mcp: FastMCP) -> None:
             "pagination": pagination,
         }
 
-        if data.get("result") is not None:
-            result["result"] = data["result"]
         if data.get("error"):
             result["error"] = data["error"]
             action = engine_error_action(str(data["error"]))

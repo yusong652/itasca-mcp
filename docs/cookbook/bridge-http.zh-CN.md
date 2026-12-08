@@ -36,7 +36,7 @@ curl -s http://localhost:9002/execute_code -d '{"code": "import os\nprint(os.get
 ```
 
 ```json
-{"type": "execute_code_result", "request_id": "unknown", "execution_path": "queue", "status": "success", "message": "Code executed successfully", "data": {"output": "/workspace\n", "result": null}}
+{"type": "execute_code_result", "request_id": "unknown", "execution_path": "queue", "status": "success", "message": "Code executed successfully", "data": {"output": "/workspace\n"}}
 ```
 
 命令就是执行工具背后的那几个：`execute_code`、`execute_task`、`check_task_status`、`interrupt_task` 和 `list_tasks`。字段不用事先告诉智能体，它试一下就知道：报错会指出缺了哪个字段，或者列出可用的命令。[bridge 的 README](https://github.com/yusong652/itasca-mcp-bridge/blob/main/README.zh-CN.md#http-协议) 里也有完整的列表。
