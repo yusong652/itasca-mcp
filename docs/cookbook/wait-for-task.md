@@ -11,6 +11,8 @@ This task takes about six hours. Do not check it in a loop: start a background
 timer and monitor the task's status once an hour.
 ```
 
+The agent can work out for itself how long the task takes and how often to check: see [Estimate the run time from the task status](estimate-time.md).
+
 ## Wake on a condition
 
 ```text
