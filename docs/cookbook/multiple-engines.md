@@ -4,6 +4,8 @@
 
 One agent can work with several engine processes at the same time: PFC next to FLAC, or two PFC runs side by side. Each engine gets its own bridge on its own port, and each bridge gets its own MCP server entry.
 
+Several engines run at the same time. With one engine, several tasks can still queue and run one after another: see [Submit several tasks and let them queue](queue-tasks.md).
+
 ## 1. Open each engine in its own project folder
 
 Each bridge keeps its log and task history in `.itasca-mcp-bridge/`, under the engine's working directory at the time the bridge starts.

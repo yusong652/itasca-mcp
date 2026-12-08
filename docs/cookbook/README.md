@@ -24,5 +24,6 @@ Frequently asked questions and working solutions for common situations, collecte
 - [When to print](when-to-print.md)
 - [Estimate the run time from the task status](estimate-time.md)
 - [Let the agent wait for a long simulation](wait-for-task.md)
+- [Submit several tasks and let them queue](queue-tasks.md)
 - [Carry on in a new session](new-session.md)
 - [Interact through the GUI plot](gui-plot.md)
