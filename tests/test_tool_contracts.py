@@ -29,7 +29,7 @@ def _build_response(msg_type, req):
     req_id = req.get("request_id", "unknown")
 
     if msg_type == "execute_task":
-        task_id = req.get("task_id", "000000")
+        task_id = f"{len(TASK_STORE):06x}"  # the bridge assigns it
         TASK_STORE[task_id] = {
             "status": "running",
             "start_time": time.time(),
@@ -41,6 +41,7 @@ def _build_response(msg_type, req):
             "request_id": req_id,
             "status": "pending",
             "message": f"Script submitted: {Path(req.get('script_path', '')).name}",
+            "data": {"task_id": task_id},
         }
 
     if msg_type == "check_task_status":
@@ -232,11 +233,37 @@ async def test_execute_task_success_fields(mock_bridge, tmp_path):
     if parsed:
         assert parsed["ok"] is True
         data = parsed["data"]
-        assert "task_id" in data
-        assert len(data["task_id"]) == 6
+        # The id is the one the bridge assigned, not one minted here.
+        assert data["task_id"] in TASK_STORE
         assert "entry_script" in data
         assert "description" in data
         assert "message" in data
+
+
+@pytest.mark.asyncio
+async def test_execute_task_on_a_bridge_that_expects_a_client_id(mock_bridge, tmp_path, monkeypatch):
+    """A bridge older than 0.6.20 refuses a request without task_id; the
+    agent cannot supply one, so the error has to say what fixes it."""
+    from itasca_mcp.bridge import get_bridge_client
+
+    client = await get_bridge_client()
+
+    async def old_bridge(script_path, description):
+        return {"type": "result", "status": "error", "message": "task_id required", "data": None}
+
+    monkeypatch.setattr(client, "execute_task", old_bridge)
+    script = tmp_path / "run.py"
+    script.write_text("print('hello')")
+
+    result = await mcp.call_tool(
+        "itasca_execute_task",
+        {"entry_script": str(script), "description": "test task"},
+    )
+
+    parsed = json.loads(result.content[0].text)
+    assert parsed["ok"] is False
+    assert parsed["error"]["message"] == "task_id required"
+    assert "itasca_mcp_bridge.start()" in parsed["error"]["details"]["action"]
 
 
 # ── itasca_check_task_status ────────────────────────────────

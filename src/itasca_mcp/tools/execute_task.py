@@ -1,6 +1,5 @@
 """Itasca task execution tool backed by itasca-mcp-bridge."""
 
-import uuid
 from typing import Any
 
 from fastmcp import FastMCP
@@ -10,6 +9,14 @@ from itasca_mcp.bridge.context import with_context
 from itasca_mcp.contracts import build_ok
 from itasca_mcp.formatting import build_bridge_error, build_operation_error
 from itasca_mcp.utils import ScriptPath, TaskDescription
+
+# What a bridge older than 0.6.20 answers when the request carries no
+# task_id: it expected the client to mint one.
+_BRIDGE_TOO_OLD_MESSAGE = "task_id required"
+_BRIDGE_TOO_OLD_ACTION = (
+    "This bridge is older than this server expects. Restart it in the engine "
+    "(itasca_mcp_bridge.start() upgrades it first), then retry"
+)
 
 
 def register(mcp: FastMCP) -> None:
@@ -64,21 +71,12 @@ def register(mcp: FastMCP) -> None:
         """
         try:
             client = await get_bridge_client()
-        except Exception as exc:
-            # Connection failed — no task_id generated, nothing to track
-            return build_bridge_error(exc)
-
-        task_id = uuid.uuid4().hex[:6]
-
-        try:
             response = await client.execute_task(
                 script_path=entry_script,
                 description=description,
-                task_id=task_id,
             )
         except Exception as exc:
-            # Connected but request failed — task may or may not exist on bridge
-            return build_bridge_error(exc, task_id=task_id)
+            return build_bridge_error(exc)
 
         status = response.get("status", "unknown")
         message = response.get("message", "")
@@ -87,13 +85,15 @@ def register(mcp: FastMCP) -> None:
             return build_operation_error(
                 status or "submission_failed",
                 message or "Task submission rejected by bridge",
-                task_id=task_id,
-                action="Check script path and bridge logs, then retry",
+                action=_BRIDGE_TOO_OLD_ACTION
+                if message == _BRIDGE_TOO_OLD_MESSAGE
+                else "Check script path and bridge logs, then retry",
             )
 
+        # The bridge assigns the task_id and returns it with the submission.
         return build_ok(
             {
-                "task_id": task_id,
+                "task_id": response["data"]["task_id"],
                 "entry_script": entry_script,
                 "description": description,
                 "task_status": "pending",
