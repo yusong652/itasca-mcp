@@ -22,6 +22,7 @@ Frequently asked questions and working solutions for common situations, collecte
 - [When to save the model](when-to-save.md)
 - [When to write a file](when-to-write.md)
 - [When to print](when-to-print.md)
+- [When to copy the script](when-to-copy.md)
 - [Estimate the run time from the task status](estimate-time.md)
 - [Let the agent wait for a long simulation](wait-for-task.md)
 - [Submit several tasks and let them queue](queue-tasks.md)
