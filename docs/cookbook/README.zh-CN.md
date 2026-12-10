@@ -22,6 +22,7 @@
 - [什么时候存档](when-to-save.zh-CN.md)
 - [什么时候写文件](when-to-write.zh-CN.md)
 - [什么时候打印](when-to-print.zh-CN.md)
+- [什么时候另存脚本](when-to-copy.zh-CN.md)
 - [巧用任务状态估计计算时间](estimate-time.zh-CN.md)
 - [让智能体等待长时仿真](wait-for-task.zh-CN.md)
 - [一次提交多个任务，排队运行](queue-tasks.zh-CN.md)
