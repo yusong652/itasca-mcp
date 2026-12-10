@@ -192,13 +192,11 @@ class ItascaBridgeClient:
         self,
         script_path: str,
         description: str,
-        task_id: str,
         source: str = "agent",
     ) -> dict[str, Any]:
         return await self._request(
             {
                 "type": "execute_task",
-                "task_id": task_id,
                 "script_path": script_path,
                 "description": description,
                 "source": source,
