@@ -7,6 +7,7 @@ from collections import Counter
 from typing import Any, cast
 
 from fastmcp import FastMCP
+from mcp.types import ToolAnnotations
 from pydantic import Field
 
 from itasca_mcp.contracts import DocsSource, build_docs_data, build_ok
@@ -38,7 +39,7 @@ SOURCE_DESCRIPTION = (
 def register(mcp: FastMCP) -> None:
     """Register itasca_query_doc with the MCP server."""
 
-    @mcp.tool()
+    @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True))
     def itasca_query_doc(
         software: SoftwareParam,
         query: DocQuery,
