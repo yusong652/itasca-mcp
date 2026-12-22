@@ -19,6 +19,18 @@ def test_phase2_tools_registered() -> None:
     assert "itasca_execute_code" in tool_names
 
 
+def test_only_the_reading_tools_carry_the_read_only_hint() -> None:
+    """Clients assume a tool may be destructive unless its annotations say otherwise."""
+    tools = asyncio.run(mcp.list_tools())
+    read_only = {t.name for t in tools if t.annotations and t.annotations.readOnlyHint}
+    assert read_only == {
+        "itasca_browse_doc",
+        "itasca_query_doc",
+        "itasca_list_tasks",
+        "itasca_check_task_status",
+    }
+
+
 def test_pagination() -> None:
     text, page = paginate_output(
         output="a\nb\nc\nd",

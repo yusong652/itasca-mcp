@@ -3,6 +3,7 @@
 from typing import Any
 
 from fastmcp import FastMCP
+from mcp.types import ToolAnnotations
 
 from itasca_mcp.bridge import get_bridge_client
 from itasca_mcp.bridge.context import with_context
@@ -19,7 +20,7 @@ from itasca_mcp.utils import SkipNewestTasks, TaskListLimit
 def register(mcp: FastMCP) -> None:
     """Register itasca_list_tasks tool."""
 
-    @mcp.tool()
+    @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True))
     @with_context
     async def itasca_list_tasks(
         skip_newest: SkipNewestTasks = 0,

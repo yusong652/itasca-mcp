@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from fastmcp import FastMCP
+from mcp.types import ToolAnnotations
 from pydantic import Field
 
 from itasca_mcp.tools.docs import commands, fish, python_api, reference
@@ -42,7 +43,7 @@ PATH_DESCRIPTION = (
 def register(mcp: FastMCP) -> None:
     """Register itasca_browse_doc with the MCP server."""
 
-    @mcp.tool()
+    @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True))
     def itasca_browse_doc(
         software: SoftwareParam,
         source: DocSourceParam,

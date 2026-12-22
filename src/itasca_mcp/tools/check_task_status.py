@@ -3,6 +3,7 @@
 from typing import Any
 
 from fastmcp import FastMCP
+from mcp.types import ToolAnnotations
 
 from itasca_mcp.bridge import get_bridge_client
 from itasca_mcp.bridge.context import with_context
@@ -21,7 +22,7 @@ from itasca_mcp.utils import FilterText, OutputLimit, SkipNewestLines, TaskId, W
 def register(mcp: FastMCP) -> None:
     """Register itasca_check_task_status tool."""
 
-    @mcp.tool()
+    @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True))
     @with_context
     async def itasca_check_task_status(
         task_id: TaskId,
