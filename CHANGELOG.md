@@ -45,6 +45,49 @@ section exists.
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-22
+
+### Changed
+
+- `itasca_execute_task` returns the task ID the bridge assigned; it used
+  to mint six hex characters itself and send them along. The bridge
+  tracks the tasks, so it can check a new ID against the ones it already
+  has. An error from the tool no longer carries an ID for a task that
+  may never have been created.
+  **Requires `itasca-mcp-bridge >= 0.6.20`** (submodule pin bumped to
+  `v0.6.20`). An older bridge refuses the submission, and the error says
+  what to do: restart the bridge in the engine, where `start()` upgrades
+  it first. Verified live on PFC3D 9 consoles, against 0.6.20 and
+  against an older bridge.
+
+### Added
+
+- The four tools that only read (`itasca_browse_doc`, `itasca_query_doc`,
+  `itasca_list_tasks`, `itasca_check_task_status`) carry the MCP
+  `readOnlyHint` annotation, so a client that goes by tool annotations
+  can tell them from the tools that change the model.
+
+### Fixed
+
+- A task's `elapsed_time` counts from when its script starts to run. It
+  used to count from submission, so a task queued behind another one
+  reported the wait as run time: a 3 s script behind a 12 s one came
+  back with 15 s. While a task is pending its `start_time` is `n/a` and
+  its `elapsed_time` is 0. Fixed in `itasca-mcp-bridge` 0.6.20; clients
+  that call the bridge's HTTP API directly also find the submission time
+  as `submit_time`.
+- The `itasca_list_tasks` description points to
+  `itasca_check_task_status` for a task's output and final status; it
+  still named the `result` field removed in 0.11.10.
+
+### Documentation
+
+- Two more cookbook recipes, nineteen in all: queueing several tasks on
+  one engine (they run in the order submitted, and each script restores
+  its own starting point), and when to copy a script instead of editing
+  it in place (the task history records a script's path, not its
+  content).
+
 ## [0.11.10] - 2026-12-08
 
 ### Fixed
